@@ -121,6 +121,8 @@ The rear body assembly is now complete.
 
 ![open_trickler_front_body_overview.png](resources/open_trickler_front_body_overview.png)
 
+**Optional: Neopixel LED.** With the LED, use the front body and the two front volume reducer parts from [NeopixelLED](NeopixelLED/) wherever the steps below name the standard ones. The LED itself and its cable are fitted later, in the manual of the [A&D FX Shield](../A%26D%20FX%20Shield/README.md).
+
 ### Crimping
 
 **Optional: servo gate.** The [Pico Motor Expansion Board v2](https://github.com/eamars/RaspberryPi-Pico-Motor-Expansion-Board) assumes the servo motor comes with the JST PH2.54 connector. You may need to re-crimp the connector to 3pin JST PH 2.54 connectors in order to connect the servo motor to the motor expansion board. The colour code for MG90s servo motor is provided below.

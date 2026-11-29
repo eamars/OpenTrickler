@@ -100,7 +100,7 @@ Prepare the two Neopixel LEDs. They are daisy chained: the controller feeds the 
 
 ![fx_shield_install_led.png](resources/fx_shield_install_led.png)
 
-Turn the assembled OpenTrickler body upside down. Use 8x M3x10 SHCS to fix the [trickler_adapter_plate.stl](trickler_adapter_plate.stl), with the [front_discharger_mount.stl](front_discharger_mount.stl) and the [rear_discharge_mount.stl](rear_discharge_mount.stl) on top of it, to the heatset inserts in the bottom of the OpenTrickler front and rear body.
+Turn the assembled OpenTrickler body upside down. Use 8x M3x10 SHCS to fix the [trickler_adapter_plate.stl](trickler_adapter_plate.stl), with the [front_discharger_mount.stl](front_discharger_mount.stl) and the [rear_discharge_mount.stl](rear_discharge_mount.stl) on top of it, to the heatset inserts in the bottom of the OpenTrickler front and rear body. Before the plate goes on, check that the two shutters of the optional servo gate, or the shutter blank if you build without it, are in the cut-out under the front body: the plate holds them in.
 
 ![fx_shield_upper_assembly.png](resources/fx_shield_upper_assembly.png)
 

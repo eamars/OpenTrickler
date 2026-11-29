@@ -64,7 +64,7 @@ Full metal and 180 deg rotation angle ones are recommended.
 
 **A&D FX-120i/300i** You will need a **female to female** DB9 cable. 
 **G&G JJ100B** You will need a **male to female** DB9 cable.
-You can use either straight-through or NULL-modem cable. Subject to the type of the cable you will need to insert the [2mm pitch jumper](#2mm Pitch Female Jumper) accordingly. Below are example parts. 
+You can use either straight-through or NULL-modem cable. Subject to the type of the cable you will need to insert the [2mm pitch jumper](#2mm-pitch-jumper-cap) accordingly. Below are example parts. 
 
 * [Aliexpress](https://www.aliexpress.com/item/3256805572553474.html)
 * [Aliexpress](https://www.aliexpress.com/item/3256805240818006.html)
