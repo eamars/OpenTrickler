@@ -218,6 +218,10 @@ Use 2x M3x6 BHCS to join the [rear_discharge_cup_ring.stl](rear_discharge_cup_ri
 
 Now you can slide the Rear Discharger Cup to the A&D FX Shield and finish the assembly. 
 
+## Neopixel LED Configuration
+
+**Optional: Neopixel LED.** Once the controller is running (see the [initialization guide](../../Manual/initialization_guide.md)), open Settings -> Lights in the WebUI. Under PWM3, set "PWM3 LEDs" to 2, the number of LEDs on the chain, and turn on "PWM3 RGBW". The RGBW setting takes effect at restart. The Neopixel LEDs follow the colour of LED 1 of the display board.
+
 ## Appendix A - Interface Drawing
 
 If you're the designer and looking to port the A&D FX Shield to other precision scale, you could use the below interface drawing to design the adapter. 

@@ -1,0 +1,177 @@
+{
+ "size": [
+  1920,
+  1440
+ ],
+ "views": [
+  {
+   "name": "powder_hopper_overview",
+   "show": [
+    "powder_hopper v54:1+"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.45
+    ]
+   },
+   "style": "shaded",
+   "labels": []
+  },
+  {
+   "name": "powder_hopper_travel_limiter",
+   "show": [
+    "powder_hopper v54:1+hopper:1",
+    "powder_hopper v54:1+rear_body_interface"
+   ],
+   "explode": [
+    {
+     "match": "powder_hopper v54:1+hopper:1",
+     "offset_mm": [
+      0,
+      0,
+      22
+     ]
+    }
+   ],
+   "highlight": [
+    "powder_hopper v54:1+hopper:1"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.45
+    ]
+   },
+   "labels": [
+    {
+     "type": "note",
+     "title": "TRAVEL LIMITER",
+     "lines": [
+      "The limiter on the hopper base sits",
+      "in the groove of the interface."
+     ],
+     "at": [
+      1200,
+      1200
+     ]
+    }
+   ],
+   "hide": [
+    "hopper_body",
+    "hopper_cap"
+   ]
+  },
+  {
+   "name": "powder_hopper_install_screw",
+   "show": [
+    "powder_hopper v54:1+"
+   ],
+   "explode": [
+    {
+     "match": "powder_hopper v54:1+M3x8 BHCS",
+     "offset_mm": [
+      0,
+      0,
+      -30
+     ]
+    },
+    {
+     "match": "powder_hopper v54:1+PWF3",
+     "offset_mm": [
+      0,
+      0,
+      -14
+     ]
+    }
+   ],
+   "highlight": [
+    "powder_hopper v54:1+M3x8 BHCS",
+    "powder_hopper v54:1+PWF3"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     -0.8
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M3x8 BHCS",
+     "at": [
+      960,
+      150
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "Shim Washer",
+     "at": [
+      720,
+      330
+     ]
+    },
+    {
+     "type": "note",
+     "title": "DO NOT OVER TIGHTEN",
+     "lines": [
+      "The base must still turn",
+      "between ON and OFF."
+     ],
+     "at": [
+      1260,
+      1170
+     ]
+    }
+   ],
+   "hide": [
+    "hopper_body",
+    "hopper_cap"
+   ]
+  },
+  {
+   "name": "powder_hopper_install_to_rear_body",
+   "show": [
+    "OpenTrickler v2.0.1 assembly"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "left_shutter",
+    "right_shutter"
+   ],
+   "explode": [
+    {
+     "match": "powder_hopper",
+     "offset_mm": [
+      0,
+      -55,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "powder_hopper v54:1+hopper:1",
+    "powder_hopper v54:1+rear_body_interface"
+   ],
+   "camera": {
+    "direction": [
+     1.0,
+     -0.35,
+     0.3
+    ]
+   },
+   "labels": []
+  }
+ ]
+}
