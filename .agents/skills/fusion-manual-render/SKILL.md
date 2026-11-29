@@ -62,7 +62,7 @@ The render never changes the design and the annotate step never needs Fusion, so
 
    It exits non-zero with `LABELS MISPLACED` when a label sits within 40 px of the drawing or runs off the picture, and names the label. Move it and run again; re-annotating does not need Fusion.
 6. **Show the owner** the result (SendUserFile) before it replaces anything under `resources/`. Only when they accept, write it to `STL/<assembly>/resources/<name>.png`, the file name the README already links. Commit only when asked.
-7. **For a new step, write its README text with the picture**, in the form the READMEs already use: one sentence that gives the count and size of the hardware and links each printed part's STL (`Use 4x M3x12 SHCS to join [a.stl](a.stl) and [b.stl](b.stl).`), then the picture. Heatset inserts get their own step under "Component Prep" before the screws that use them. Count the hardware from the tree, and add it to the README's BOM and the part to its print table.
+7. **For a new step, write its README text with the picture**, in the form the READMEs already use: one sentence that gives the count and size of the hardware and links each printed part's STL (`Use 4x M3x12 SHCS to join [a.stl](a.stl) and [b.stl](b.stl).`), then the picture. Heatset inserts get their own step under "Component Prep" before the screws that use them. Count the hardware from the tree, and add it to the README's BOM and the part to its print table. **Mark everything optional as optional, everywhere it appears**: the step text starts with `**Optional: <feature>.**`, and the BOM and print table rows say so in Remarks. The Neopixel LEDs and the servo gate are optional (the owner, November 2026).
 
 ## How the render works, and why
 
@@ -100,6 +100,7 @@ Each point cost a failed render before it was found.
 
 - `name` is the PNG name under `resources/` without `.png`.
 - `show`, `hide`, `explode.match`, `highlight` are substrings of a body path: the occurrence `fullPathName`, `+`, the body name (`A&D FX Shield with LED v11:1+scale_shield_lower_assembly:1+M3x12 SHCS v1:1+Body1`, `OpenTrickler_pico_expansion_board_fx_shield_mount_case v39:1+pico_expansion_board_enclosure_side_mnt_top`); a root body is its name alone (`display_adapter`). A pattern that ends in a number does not match a longer number: `Insert v1:1` is not `Insert v1:10`. Leave Fusion's `v11` version suffixes out where you can; they change when the owner saves a linked design. The script fails when a pattern matches nothing in the view.
+- Fusion allows two occurrences with one name under one parent (`scale_shield_upper_assembly` holds two `M3x8 SHCS v1:1`: a corner screw and a display adapter screw). The second one's path ends in `#2`, so `M3x8 SHCS v1:1#2` names it alone; `tree()` prints it that way.
 - A view draws the bodies that match `show` and not `hide`. Nothing else appears.
 - `offset_mm` moves the part along its install axis, away from where it goes, in the axes of the open design. Stack the offsets in assembly order so each part is clear of the next (the screws end up furthest out). A body takes the first `explode` entry it matches. A sub-assembly that sits tilted in the open design (the display case does) has no design axis along its install direction; work the offset out from its `transform2`.
 - `camera.direction` is all a view needs. `target_mm`, `extents` and `up` are there to pin a view the fit gets wrong.
@@ -113,7 +114,7 @@ Read from the Voron 2.4r2 manual (`Assembly_Manual_2.4r2.pdf`, pages 31, 37, 39,
 **Drawing**
 - Line art only: Fusion's "wireframe with visible edges only", thin black edges, no shading, no hidden lines.
 - Page off-white `#F7F8FA`, not white (the annotate step multiplies the white paper to it; black lines stay black). Fusion leaves a faint grey mirror image of the model under it in the raw render; the annotate step turns anything that faint into paper.
-- Only the parts of this step. Earlier steps' parts only when the new part goes onto them.
+- **Everything installed so far is in the picture.** Within a sequence of steps, each picture shows the parts the earlier steps put on, plus this step's parts pulled apart. The owner's rule for the whole document base (November 2026): after the OpenTrickler body is on the adapter plate, the sliding door picture shows the body too. Leave an installed part out only when it would hide what the step is about, and then say so on the picture with a grey note (`"colour": "grey"`, heading like `REAR BODY HIDDEN`) and in the step text. The owner: "add a note if any part is intentionally hidden for purpose."
 - Parts pulled apart along the install axis, in the order they go together; each hardware item sits just out of its hole, in line with it.
 - When a picture replaces one already in `resources/`, read the old one first and take a similar view, so the manual keeps its look. Close is enough (the owner: "You don't need 100% accurate"); a different view is right when the old one would hide the hardware of the step.
 - Isometric-like view, orthographic, looking at the side the hardware goes in from (from below for screws that go in from below).

@@ -42,9 +42,9 @@ Using the [tutorial](https://help.prusa3d.com/article/poor-bridging_1802) to tun
 | M3x12 SHCS             | 4        |         |
 | M3x10 SHCS             | 8        |         |
 | M3x8 SHCS              | 7        |         |
-| Neopixel RGBW Button PCB | 2      | [Adafruit 4776](https://www.adafruit.com/product/4776) |
-| Three lead cable, AWG24-26 | 470 mm |         |
-| 3 pin JST connector, 2.54 mm pitch | 1 |     |
+| Neopixel RGBW Button PCB | 2      | Optional, for the Neopixel LED. [Adafruit 4776](https://www.adafruit.com/product/4776) |
+| Three lead cable, AWG24-26 | 470 mm | Optional, for the Neopixel LED |
+| 3 pin JST connector, 2.54 mm pitch | 1 | Optional, for the Neopixel LED |
 
 ## Tools
 
@@ -132,6 +132,8 @@ Flip the shield over for the 4x on the bottom.
 
 ![fx_shield_install_heatset_inserts_bottom.png](resources/fx_shield_install_heatset_inserts_bottom.png)
 
+**Optional: Neopixel LED.** The two LEDs light the discharge port and the front body. Skip every step marked this way if you build without them. With the LEDs, print the front body and the front volume reducer from [NeopixelLED](../OpenTrickler/NeopixelLED/) instead of the standard ones.
+
 Prepare the two Neopixel LEDs. They are daisy chained: the controller feeds the LED at the discharge port, and that LED feeds the LED on top of the OpenTrickler front body.
 
 1. Cut the three lead cable into two lengths: 250 mm and 220 mm.
@@ -147,7 +149,7 @@ Use 4x M3x12 SHCS to join [scale_base_adapter_ring.stl](scale_base_adapter_ring.
 
 ![fx_shield_lower_assembly.png](resources/fx_shield_lower_assembly.png)
 
-Install the Neopixel LED, with both cables soldered, into the pocket of the [front_discharger_mount.stl](front_discharger_mount.stl). Make sure both cables are tucked into the cable channel and sit flush with or below the surface.
+**Optional: Neopixel LED.** Install the Neopixel LED, with both cables soldered, into the pocket of the [front_discharger_mount.stl](front_discharger_mount.stl). Make sure both cables are tucked into the cable channel and sit flush with or below the surface.
 
 ![fx_shield_install_led.png](resources/fx_shield_install_led.png)
 
@@ -155,11 +157,19 @@ Turn the assembled OpenTrickler body upside down. Use 8x M3x10 SHCS to fix the [
 
 ![fx_shield_upper_assembly.png](resources/fx_shield_upper_assembly.png)
 
-Both LED cables leave the front discharger mount at the end of its cable channel. Run the 220 mm cable (red) through the opening in the trickler adapter plate, so it comes out behind the OpenTrickler front body. Leave the 250 mm cable with the JST connector (blue) loose for now; it goes to the controller later.
+Slide the [rear_discharger_sliding_door.stl](rear_discharger_sliding_door.stl) into the rear discharge mount. It has no end stop: it simply slides in, and can be taken out at any time.
+
+![fx_shield_install_sliding_door.png](resources/fx_shield_install_sliding_door.png)
+
+**Optional: Neopixel LED.** Both LED cables leave the front discharger mount at the end of its cable channel. Run the 220 mm cable (red) through the opening in the trickler adapter plate, so it comes out behind the OpenTrickler front body. Leave the 250 mm cable with the JST connector (blue) loose for now; it goes to the controller later.
 
 ![fx_shield_led_cable_routing.png](resources/fx_shield_led_cable_routing.png)
 
-Use 4x M3x8 SHCS to join the trickler adapter assembly and scale shield assembly together. (The OpenTrickler body is hidden to for demonstration purpose).
+**Optional: Neopixel LED.** Run the 220 mm cable up the back of the front body, clear of the two rotary tube openings, and through the cut-out at the top into the cable channel. Install the second Neopixel LED into the pocket of the [FrontVolumeReductionInsert_Bottom_with_LED.stl](../OpenTrickler/NeopixelLED/FrontVolumeReductionInsert_Bottom_with_LED.stl) and tuck the cable into the channel. The rear body is hidden in the picture.
+
+![fx_shield_led_cable_routing_top.png](resources/fx_shield_led_cable_routing_top.png)
+
+Place the OpenTrickler body with its trickler adapter plate onto the shield. Use 4x M3x8 SHCS to fix the plate to the heatset inserts in the top of the shield.
 
 ![fx_shield_general_assembly.png](resources/fx_shield_general_assembly.png)
 

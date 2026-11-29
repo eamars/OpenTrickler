@@ -36,20 +36,32 @@ def _hit(path, patterns):
     return any(re.search(re.escape(p) + r'(?!\d)', path) for p in patterns)
 
 
-def _bodies(root):
-    """Every body of the design: (occurrence or None for the root, native body, path, visible now)."""
-    out = [(None, b, b.name, b.isLightBulbOn) for b in root.bRepBodies]
+def _occs(root):
+    """Every occurrence with a path that names it alone. Fusion allows two occurrences of one
+    name under one parent (the owner has two "M3x8 SHCS v1:1"); the second gets '#2', and so on."""
+    count, out = {}, []
     for o in root.allOccurrences:
+        p = o.fullPathName
+        count[p] = count.get(p, 0) + 1
+        out.append((o, p if count[p] == 1 else f'{p}#{count[p]}'))
+    return out
+
+
+def _bodies(root, occs=None):
+    """Every body of the design: (occurrence or None for the root, native body, path, visible now,
+    occurrence path)."""
+    out = [(None, b, b.name, b.isLightBulbOn, None) for b in root.bRepBodies]
+    for o, key in occs or _occs(root):
         seen = o.isVisible
         for b in o.component.bRepBodies:
-            out.append((o, b, o.fullPathName + '+' + b.name, seen and b.isLightBulbOn))
+            out.append((o, b, key + '+' + b.name, seen and b.isLightBulbOn, key))
     return out
 
 
 def tree(under='', depth=3):
     """Print the body paths below a path substring, to write a view from (read-only)."""
     root = _design(adsk.core.Application.get()).rootComponent
-    for o, b, path, seen in _bodies(root):
+    for o, b, path, seen, _ in _bodies(root):
         if under in path and path.count('+') <= depth:
             bb = (o.bRepBodies.itemByName(b.name) if o else b).boundingBox
             box = [round(v * 10) for v in (*bb.minPoint.asArray(), *bb.maxPoint.asArray())]
@@ -99,7 +111,8 @@ def render(views_path, name, out_png):
     style0 = vp.visualStyle
     c = vp.camera
     cam0 = (c.eye, c.target, c.upVector, c.viewExtents, c.cameraType)
-    vis0 = {o.fullPathName: o.isLightBulbOn for o in root.allOccurrences}
+    occs = _occs(root)
+    vis0 = {key: o.isLightBulbOn for o, key in occs}
     rootvis0 = [(b, b.isLightBulbOn) for b in root.bRepBodies]
     joints0 = {}
     for i in range(design.allComponents.count):
@@ -116,15 +129,15 @@ def render(views_path, name, out_png):
         # --- which bodies this view draws, and where
         show, hide = view['show'], view.get('hide', [])
         explode, highlight = view.get('explode', []), view.get('highlight', [])
-        bodies = _bodies(root)
+        bodies = _bodies(root, occs)
         # A view never shows what the owner has hidden in the design (alternative parts).
-        wanted = [(o, b, path) for o, b, path, seen in bodies
+        wanted = [(o, b, path, key) for o, b, path, seen, key in bodies
                   if seen and _hit(path, show) and not _hit(path, hide)]
         for kind, patterns in (('show', show), ('highlight', highlight),
                                ('explode', [e['match'] for e in explode])):
             for p in patterns:
-                if not any(_hit(path, [p]) for _, _, path in wanted):
-                    known = any(_hit(path, [p]) for _, _, path, _ in bodies)
+                if not any(_hit(w[2], [p]) for w in wanted):
+                    known = any(_hit(x[2], [p]) for x in bodies)
                     raise ValueError(f'{kind} pattern "{p}" matches ' + (
                         'only bodies that are hidden in the design or left out of this view'
                         if known else 'nothing'))
@@ -140,23 +153,23 @@ def render(views_path, name, out_png):
         # (custom graphics; not part of the design). Joints snap a moved occurrence back, so
         # exploded parts cannot simply be moved.
         in_place = {}
-        for o, b, path in wanted:
+        for o, b, path, key in wanted:
             if o and offset_of(path) is None:
-                in_place.setdefault(o.fullPathName, set()).add(b.name)
-        split = [o.fullPathName for o in root.allOccurrences
+                in_place.setdefault(key, set()).add(b.name)
+        split = [key for o, key in occs
                  if {b.name for b in o.component.bRepBodies if b.isLightBulbOn}
-                 != in_place.get(o.fullPathName, set())
+                 != in_place.get(key, set())
                  and any(b.isLightBulbOn for b in o.component.bRepBodies)]
 
-        def copied(o, path):
+        def copied(key, path):
             if offset_of(path) is not None:
                 return True
-            return o is not None and any((o.fullPathName + '+').startswith(s + '+') for s in split)
+            return key is not None and any((key + '+').startswith(s + '+') for s in split)
 
         lit = set()
-        for o, b, path in wanted:
-            if o and not copied(o, path):
-                parts = o.fullPathName.split('+')
+        for o, b, path, key in wanted:
+            if o and not copied(key, path):
+                parts = key.split('+')
                 lit.update('+'.join(parts[:i]) for i in range(1, len(parts) + 1))
 
         for i in range(root.customGraphicsGroups.count - 1, -1, -1):
@@ -166,7 +179,7 @@ def render(views_path, name, out_png):
         grp.id = GROUP_ID
         tbm = adsk.fusion.TemporaryBRepManager.get()
         to_select, corners, marks, n_copies = [], [], {}, 0
-        for o, b, path in wanted:
+        for o, b, path, key in wanted:
             m = o.transform2 if o else adsk.core.Matrix3D.create()
             off = offset_of(path)
             if off:
@@ -174,7 +187,7 @@ def render(views_path, name, out_png):
                 t.x += off[0] / 10; t.y += off[1] / 10; t.z += off[2] / 10  # API units are cm
                 m.translation = t
             entity = (o.bRepBodies.itemByName(b.name) if o else b)
-            if copied(o, path):
+            if copied(key, path):
                 entity = grp.addBRepBody(tbm.copy(b))
                 entity.transform = m
                 n_copies += 1
@@ -184,12 +197,12 @@ def render(views_path, name, out_png):
                 if _hit(path, [p]):
                     marks.setdefault(p, []).extend(pts)
                     to_select.append(entity)
-        keep_root = {b.name for o, b, path in wanted if o is None and not copied(o, path)}
+        keep_root = {b.name for o, b, path, key in wanted if o is None and not copied(key, path)}
         for b, _ in rootvis0:
             if b.isLightBulbOn != (b.name in keep_root):
                 b.isLightBulbOn = b.name in keep_root
-        for o in root.allOccurrences:
-            want = o.fullPathName in lit
+        for o, key in occs:
+            want = key in lit
             if o.isLightBulbOn != want:
                 o.isLightBulbOn = want
 
@@ -252,8 +265,8 @@ def render(views_path, name, out_png):
         for i in range(root.customGraphicsGroups.count - 1, -1, -1):
             if root.customGraphicsGroups.item(i).id == GROUP_ID:
                 root.customGraphicsGroups.item(i).deleteMe()
-        for o in sorted(root.allOccurrences, key=lambda o: o.fullPathName.count('+')):
-            want = vis0.get(o.fullPathName)
+        for o, key in sorted(_occs(root), key=lambda x: x[1].count('+')):
+            want = vis0.get(key)
             if want is not None and o.isLightBulbOn != want:
                 o.isLightBulbOn = want
         for b, want in rootvis0:
@@ -272,7 +285,7 @@ def render(views_path, name, out_png):
         cam.isFitView = False
         vp.camera = cam
         vp.refresh()
-        now = {o.fullPathName: o.isLightBulbOn for o in root.allOccurrences}
+        now = {key: o.isLightBulbOn for o, key in _occs(root)}
         bad = [p for p, v in vis0.items() if now.get(p, v) != v]
         bad += [b.name for b, v in rootvis0 if b.isLightBulbOn != v]
         print(f'restored: workspace {ws0}, visibility mismatches {len(bad)}')
