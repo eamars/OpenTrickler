@@ -1439,12 +1439,28 @@
    "show": [
     "OpenTrickler_FrontBody_with_shutter"
    ],
-   "hide": [
-    "right_shutter"
+   "hide": [],
+   "explode": [
+    {
+     "match": "OpenTrickler_FrontBody_with_shutter v140:1+left_shutter",
+     "offset_mm": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "OpenTrickler_FrontBody_with_shutter v140:1+right_shutter",
+     "offset_mm": [
+      -5,
+      0,
+      0
+     ]
+    }
    ],
-   "explode": [],
    "highlight": [
-    "OpenTrickler_FrontBody_with_shutter v140:1+left_shutter"
+    "OpenTrickler_FrontBody_with_shutter v140:1+left_shutter",
+    "OpenTrickler_FrontBody_with_shutter v140:1+right_shutter"
    ],
    "camera": {
     "direction": [
@@ -1458,7 +1474,42 @@
      -1
     ]
    },
-   "labels": []
+   "labels": [
+    {
+     "type": "note",
+     "title": "LEFT SHUTTER",
+     "lines": [
+      "Shutter 0"
+     ],
+     "at": [
+      1440,
+      330
+     ]
+    },
+    {
+     "type": "note",
+     "title": "RIGHT SHUTTER",
+     "lines": [
+      "Shutter 1"
+     ],
+     "at": [
+      190,
+      470
+     ]
+    },
+    {
+     "type": "note",
+     "colour": "grey",
+     "title": "BOTH SHOWN HALF OPEN",
+     "lines": [
+      "The front body is upside down."
+     ],
+     "at": [
+      1330,
+      1170
+     ]
+    }
+   ]
   },
   {
    "name": "open_trickler_preview",

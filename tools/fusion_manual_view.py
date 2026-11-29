@@ -116,6 +116,11 @@ def render(views_path, name, out_png):
     occs = _occs(root)
     vis0 = {key: o.isLightBulbOn for o, key in occs}
     rootvis0 = [(b, b.isLightBulbOn) for b in root.bRepBodies]
+    bodyvis0 = []          # the bodies of every component below the root
+    for i in range(design.allComponents.count):
+        comp = design.allComponents.item(i)
+        if comp != root:
+            bodyvis0 += [(b, b.isLightBulbOn) for b in comp.bRepBodies]
     joints0 = {}
     for i in range(design.allComponents.count):
         comp = design.allComponents.item(i)
@@ -150,18 +155,34 @@ def render(views_path, name, out_png):
                     return e['offset_mm']
             return None
 
-        # An occurrence is drawn by Fusion itself only when all its lit bodies stay in place.
-        # Otherwise it is switched off and what is wanted below it is drawn as temporary copies
-        # (custom graphics; not part of the design). Joints snap a moved occurrence back, so
-        # exploded parts cannot simply be moved.
+        # Fusion itself draws every body that stays in place: the bodies a view leaves out are
+        # switched off one by one. Only a part that is pulled apart is drawn as a temporary copy
+        # (custom graphics; not part of the design), because joints snap a moved occurrence
+        # back. A body's light bulb belongs to its component, so two occurrences of one
+        # component that keep different bodies cannot both be drawn that way; those are
+        # switched off and drawn as copies too.
         in_place = {}
         for o, b, path, key in wanted:
             if o and offset_of(path) is None:
                 in_place.setdefault(key, set()).add(b.name)
-        split = [key for o, key in occs
-                 if {b.name for b in o.component.bRepBodies if b.isLightBulbOn}
-                 != in_place.get(key, set())
-                 and any(b.isLightBulbOn for b in o.component.bRepBodies)]
+        used = set()            # occurrences with something in place at or below them
+        for key in in_place:
+            parts = key.split('+')
+            used.update('+'.join(parts[:i]) for i in range(1, len(parts) + 1))
+        by_comp = {}
+        for o, key in occs:
+            if key in used:
+                by_comp.setdefault((o.component.id, o.component.name), []).append((o, key))
+        split, body_on = [], {}
+        for same in by_comp.values():
+            comp = same[0][0].component
+            keeps = [in_place.get(key, set()) for o, key in same]
+            if all(k == keeps[0] for k in keeps):
+                for b in comp.bRepBodies:
+                    body_on[b.entityToken] = (b, b.name in keeps[0])
+            else:
+                lit_now = {b.name for b in comp.bRepBodies if b.isLightBulbOn}
+                split += [key for (o, key), k in zip(same, keeps) if k != lit_now]
 
         def copied(key, path):
             if offset_of(path) is not None:
@@ -190,11 +211,13 @@ def render(views_path, name, out_png):
                 m.translation = t
             entity = (o.bRepBodies.itemByName(b.name) if o else b)
             if copied(key, path):
-                look = entity.appearance if view.get('style') == 'shaded' else None
+                if view.get('style') == 'shaded':
+                    # A copy has no edges and not the part's own look; the owner reads it as a
+                    # rendered image. A shaded picture is the viewport's drawing of the model.
+                    raise ValueError(f'shaded view "{name}" would draw {path} as a copy; '
+                                     'a shaded view cannot pull parts apart')
                 entity = grp.addBRepBody(tbm.copy(b))
                 entity.transform = m
-                if look:   # a copy is plain grey unless it is given the part's appearance
-                    entity.color = adsk.fusion.CustomGraphicsAppearanceColorEffect.create(look)
                 n_copies += 1
             pts = _corners_mm(b, m)
             corners += pts
@@ -210,6 +233,9 @@ def render(views_path, name, out_png):
             want = key in lit
             if o.isLightBulbOn != want:
                 o.isLightBulbOn = want
+        for b, want in body_on.values():
+            if b.isLightBulbOn != want:
+                b.isLightBulbOn = want
 
         # --- camera: orthographic, fitted to what is drawn unless the view pins it
         cv = view['camera']
@@ -277,7 +303,7 @@ def render(views_path, name, out_png):
             want = vis0.get(key)
             if want is not None and o.isLightBulbOn != want:
                 o.isLightBulbOn = want
-        for b, want in rootvis0:
+        for b, want in rootvis0 + bodyvis0:
             if b.isLightBulbOn != want:
                 b.isLightBulbOn = want
         for i in range(design.allComponents.count):
@@ -295,5 +321,5 @@ def render(views_path, name, out_png):
         vp.refresh()
         now = {key: o.isLightBulbOn for o, key in _occs(root)}
         bad = [p for p, v in vis0.items() if now.get(p, v) != v]
-        bad += [b.name for b, v in rootvis0 if b.isLightBulbOn != v]
+        bad += [b.name for b, v in rootvis0 + bodyvis0 if b.isLightBulbOn != v]
         print(f'restored: workspace {ws0}, visibility mismatches {len(bad)}')

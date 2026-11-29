@@ -181,7 +181,7 @@ Slide the [front_body_cover.stl](front_body_cover.stl) to the groove top of the 
 
 * For Pico Motor Expansion Board v1 + PWM Expansion Board, you need to connect the left servo motor (from the front perspective) to J1, and the right servo motor to J2.
 
-* For Pico Motor Expansion Board v2, you need to connect the left servo motor (from the front perspective) to J6, and the right servo motor to J7.
+* For Pico Motor Expansion Board v2, you need to connect the left servo motor (from the front perspective) to the connector marked **Servo L** on the board, and the right servo motor to **Servo R**. Follow the names printed on the board, not the J numbers: those differ between board revisions.
 
 #### Servo Motor Control Basics
 
@@ -209,14 +209,17 @@ The servo gate is disabled by default. In the WebUI, open Settings -> Servo gate
 
 The left shutter is assigned to Shutter 0. By default the shutter is operating at a very limited range. You need to follow the below steps. 
 
+The picture shows the front body upside down with both shutters in place, half open. The left shutter (from the front perspective) is Shutter 0 and the right shutter is Shutter 1.
+
+![place_left_shutter](resources/place_left_shutter.png)
+
 1. Flip the front body up-side-down. 
 
 2. Set "Shutter 0 closed" to 0.1. A new value takes effect at the next move.
 
 3. Press the Close button at the top of the page. Wait for the servo motor to change position.
 
-4. Place the left shutter to the bottom cut out at the closed position (demonstrated below). Make sure the left shutter engages with the spur gear. If not, adjust "Shutter 0 closed" up a bit (around 0.005) and press Close again. 
-   ![place_left_shutter](resources/place_left_shutter.png)
+4. Place the left shutter to the bottom cut out at the closed position, with its blade reaching the middle of the opening. Make sure the left shutter engages with the spur gear. If not, adjust "Shutter 0 closed" up a bit (around 0.005) and press Close again. 
 
 5. Press the Open button, wait for the servo motor to change position. 
 

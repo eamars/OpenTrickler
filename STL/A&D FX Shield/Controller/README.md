@@ -53,7 +53,7 @@ Route each cable through the openings and cable channels of the shield to the en
 | Coarse Trickler        | Stepper motor of the large rotary tube             |                                           |
 | Fine Trickler          | Stepper motor of the small rotary tube             |                                           |
 | EXP1 and EXP2          | The two ribbon cables of the Mini 12864 display    |                                           |
-| Servo connectors       | Left and right servo motor                         | Optional, for the servo gate. The wiring overview shows the left servo on J11 and the right servo on J12 |
+| Servo L and Servo R    | Left and right servo motor                         | Optional, for the servo gate. Follow the names printed on the board, not the J numbers |
 | PWM OUT                | The 250 mm cable of the Neopixel LEDs              | Optional, for the Neopixel LED            |
 | RS232                  | The scale                                          |                                           |
 | USB-C                  | Power supply                                       | Connect it last                           |
