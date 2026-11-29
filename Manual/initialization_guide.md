@@ -13,7 +13,7 @@ Below are pre-requisite steps you need to follow before continue.
 3. Make sure you have everything prepared from [Sourcing Guide](sourcing_guide.md)
 
 > [!IMPORTANT]  
-> Below instructions are for OpenTrickler Controller v2.x. You can tell the board revision by inspecting the silkscreen. 
+> Below instructions are for OpenTrickler Controller v2.x. You can tell the board revision by inspecting the silkscreen. The settings pages shown are those of firmware v2.0.
 
 ### RS232 Cable Type Select
 
@@ -52,6 +52,7 @@ It is time to wire everything up. Before turning on the power, double check the 
 
 - If you happen to use the Fysetc mini 12864 display, you may need to flip both EXP1 and EXP2 upside down (notch to the opposite side) due to the mirrored PIN out.
 - There is no standard colour code, or the PIN order for the stepper motor cable. We will get into the stepper motor wiring and diagnose later.
+- The servo motors are optional (servo gate). Connect the left servo motor (from the front perspective) to **Servo L** and the right servo motor to **Servo R**, as printed on the board.
 - Pay special attention to the placement of power supply cable, Pico W and stepper motor drivers. Incorrect installation of those components may result in permanent damage to those components.
 
 ## Initial Startup Checks
@@ -60,13 +61,19 @@ It is time to power the board up! You may proceed if there is no visible [magic 
 
 ### Inspect LED
 
-There are 3x LEDs on the board and one on the Pico W. See the definition from the diagram below. You're supposed to see all power related LEDs (3.3V, 5V and 12V) turned on. The green LED (WiFi indication) on the Pico W is suppose to blink at 1Hz/s (If you already have the firmware loaded. Otherwise see the pre-requisite section above). 
+There are 3x LEDs on the board and one on the Pico W. See the definition from the diagram below. You're supposed to see all power related LEDs (3.3V, 5V and 12V) turned on.
 
 ![led_status](Resources/led_interface.png)
 
+With the firmware loaded (otherwise see the pre-requisite section above), the green LED on the Pico W shows the Wi-Fi:
+
+* Fast flickering: starting up, or joining a network.
+* Slow flashing (one second on, one second off): the unit is its own hotspot, waiting to be set up.
+* Solid: joined to your Wi-Fi.
+
 ### Inspect Screen
 
-You should be able to see the OpenTrickler menu from the screen, with back lights turned on. The two RGB LEDs underneath the rotary button is also supposed to emit white light. 
+You should be able to see the OpenTrickler menu from the screen, with back lights turned on. A unit that is not set up yet also lists "Set up this unit" in the menu. The two RGB LEDs underneath the rotary button is also supposed to emit white light. 
 
 ![mini_12864_menu](Resources/mini_12864_menu.png)
 
@@ -78,39 +85,37 @@ Troubleshooting
 
 ### Connect to WiFi
 
-You will need to follow [Connect to Wireless](https://github.com/eamars/OpenTrickler-RP2040-Controller/blob/main/manuals/connect_to_wireless.md) procedure to connect the Pico W to your home wireless and gain the access to the advanced configuration manual from the web interface. 
+Choose "Set up this unit" from the menu and follow the [OpenTrickler Wireless](https://github.com/eamars/OpenTrickler-RP2040-Controller/blob/main/manuals/connect_to_wireless.md) procedure to connect the Pico W to your home wireless. The same set-up lets you choose the make of your scale. Afterwards the web interface is at the address shown on the unit's Wi-Fi page.
+
+A setting changed from the web interface is kept only after you press **Store**: the page shows "Changed, not stored: lost at the next restart." until you do.
 
 ### Inspect Rotary Buttons
 
 Subject to the vender of mini 12864 display, the rotary button direction can be interpreted in opposite direction. The designed direction is, when you rotate the nub clockwise, the menu cursor is suppose to move downwards. 
 
-If the cursor moves in the opposite direction, you can correct it by login to the web interface, select "Settings" -> Buttons" and set "Yes" of the "Inverted Rotary Button Direction" option. 
+If the cursor moves in the opposite direction, you can correct it from the web interface: select "Settings" -> "Display", turn on "Invert the encoder" and press Store. 
 
 ![invert_rotary_button_direction](Resources/invert_rotary_button_direction.png)
 
-You will need to save the settings to the EEPROM and reboot. 
-
 ### Inspect Motors
 
-A quick way to validate the function of motors is to use Cleanup mode. 
+A quick way to validate the function of motors is to use Purge. 
 
-*The cleanup mode is designed to clear the remaining powder left in the tube.*
+*Purge runs both motors to empty the remaining powder from the tubes into the cup.*
 
 **Steps:**
 
-1. From the main menu, rotate the button until the cursor points to the "Cleanup", press the button downwards to continue.
+1. Make sure there is no powder in the reservoir. 
 
-![mini_12864_menu_cleanup](Resources/mini_12864_menu_cleanup.png)
+2. From the main menu, rotate the button until the cursor points to "Purge", press the button downwards to continue.
 
-2. You will then see the warning page. Make sure there is no powder in the reservoir, then rotate the button to "Next", press the button downwards to continue.  
+3. The screen asks you to put the cup on the scale to catch the powder. Press the button on "Start".
 
-![mini_12864_cleanup_warning](Resources/mini_12864_cleanup_warning.png)
+4. On the Purge screen, press the button on "Speed", rotate the button to set the speed of both motors, and press again. Each click of the knob is 1 rev/s; below zero the motors turn the other way, and at zero they stand still. 
 
-3. You will then see the "Adjust Speed" menu. 
+5. Choose "Stop" to end. The RESET button stops the motors too. 
 
-![mini_12864_cleanup_view](Resources/mini_12864_cleanup_view.png)
-
-   At "Adjust Speed" menu, rotate the button clockwise or counter clockwise to adjust the speed of both motors. Use RESET button to exit. Pressing the button downwards will change the control of motors. 
+The same can be done from the Purge tab of the web interface's Trickler page.
 
 **Validations:**
 
@@ -118,13 +123,13 @@ A quick way to validate the function of motors is to use Cleanup mode.
 
 ![swap_motor_cable_pin](Resources/swap_motor_cable_pin.png)
 
-* For positive speed, the both motors should rotate clockwise. If not, then you need to invert the motor step direction via the web interface, by toggling "Inverted Step Direction Pin, under "Settings" -> "Coarse Motor", or/and "Fine Motor". You will need to save the settings to the EEPROM and reboot. 
+* For positive speed, the both motors should rotate clockwise. If not, then you need to invert the motor direction via the web interface: select "Settings" -> "Motors", choose "Coarse" or "Fine" at the top, turn on "Invert direction" at the bottom of the page and press Store. 
 
 ![invert_motor_step_direction](Resources/invert_motor_step_direction.png)
 
 ### Configure Fine Trickler Motor Ratio
 
-The OpenTrickler V2 enlarges the outer diameter of the small trickler tube. The number of teeth of the trickler tube also increased. You need to ensure the gear ratio is properly configured. Please use the table below as reference. 
+The OpenTrickler V2 enlarges the outer diameter of the small trickler tube. The number of teeth of the trickler tube also increased. You need to ensure the gear ratio is properly configured: select "Settings" -> "Motors" -> "Fine" and check "Gear ratio". Please use the table below as reference. 
 
 | OpenTrickler Revision | Gear Ratio |
 | --------------------- | ---------- |
@@ -141,18 +146,15 @@ The OpenTrickler V2 enlarges the outer diameter of the small trickler tube. The 
 
 * If you're using G&G J100B scales follow steps from the [guide](https://github.com/eamars/OpenTrickler-RP2040-Controller/blob/main/manuals/configure_g%26g_scales.md).
 
-* If you're using other scales, sorry, at the time this manual is written, the setup procedure for generic scale support is absent. 
+* For other scales, select "Settings" -> "Scale" in the web interface, choose the make of your scale and set the baud rate and frame format as the scale is set. A change of make takes effect at restart. 
 
-Again, the "Cleanup Mode" can be used to validate the scale communication. 
+The Purge screen can be used to validate the scale communication. 
 
 **Steps:**
 
-1. Follow steps from **Inspect Motors** to enter the "Cleanup Mode".
-2. Inspect the value after "Weight". 
+1. Follow steps from **Inspect Motors** to open the Purge screen. Leave the speed at zero.
+2. Inspect the weight on the first line, and compare it with the scale's own screen while you press lightly on the pan. 
 
-**Validations"**
+**Validations:**
 
-* If you read "inf" after the Weight, it indicates the communication to the scale is not established. Please review the connection to the scale, as well as scale settings. 
-* If you can read "0" after the Weight, but the value doesn't change despite the value from the scale's screen updated. Please review the scale settings. 
-  
-  
+* If the weight does not follow the scale's own screen, review the connection to the scale, the make chosen under "Settings" -> "Scale", and the scale's own settings. 

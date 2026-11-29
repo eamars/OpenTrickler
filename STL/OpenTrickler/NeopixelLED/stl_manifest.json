@@ -1,0 +1,9 @@
+{
+  "step": "CAD/front_body_led_mod.step",
+  "out": "STL/OpenTrickler/NeopixelLED",
+  "parts": [
+    {"stl": "front_body_with_shutter_with_led.stl", "part": "front_body_with_shutter", "up": "+Y"},
+    {"stl": "FrontVolumeReductionInsert_Bottom_with_LED.stl", "part": "FrontVolumeReducer_Front", "up": "-Y"},
+    {"stl": "FrontVolumeReductionInsert_Top_with_LED.stl", "part": "FrontVolumeReducer_Back", "up": "-Y"}
+  ]
+}

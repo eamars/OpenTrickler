@@ -1,0 +1,67 @@
+{
+  "size": [1920, 1440],
+  "views": [
+    {
+      "name": "controller_install_heatset_inserts",
+      "show": ["fx_shield_mount_case v39:1+pico_expansion_board_enclosure_side_mnt_bottom",
+               "fx_shield_mount_case v39:1+M3 Threaded Insert"],
+      "explode": [{"match": "fx_shield_mount_case v39:1+M3 Threaded Insert", "offset_mm": [16, 0, 0]}],
+      "highlight": ["fx_shield_mount_case v39:1+M3 Threaded Insert"],
+      "camera": {"direction": [1.0, -0.7, 0.6]},
+      "labels": [
+        {"type": "pill", "text": "Heatset Insert", "at": [1560, 330]},
+        {"type": "note", "title": "FROM THE OUTSIDE",
+         "lines": ["Melt them into the face that", "sits against the shield."], "at": [1400, 1040]}
+      ]
+    },
+    {
+      "name": "controller_mount_bottom",
+      "show": ["scale_shield_body_assembly:1", "scale_shield_upper_assembly:1", "OpenTrickler v2.0.1 assembly",
+               "fx_shield_mount_case v39:1+pico_expansion_board_enclosure_side_mnt_bottom",
+               "fx_shield_mount_case v39:1+M3 Threaded Insert", "fx_shield_mount_case v39:1+M3x6 BHCS"],
+      "hide": ["M3x8 SHCS v1:1#2", "opentrickler_assembly_base", "handle1", "handle2", "opper"],
+      "explode": [
+        {"match": "fx_shield_mount_case v39:1+M3x6 BHCS", "offset_mm": [-50, 0, 0]},
+        {"match": "fx_shield_mount_case v39:1+", "offset_mm": [-25, 0, 0]}
+      ],
+      "highlight": ["fx_shield_mount_case v39:1+M3x6 BHCS"],
+      "camera": {"direction": [-1.0, -0.8, 0.7]},
+      "labels": [
+        {"type": "pill", "text": "M3x6 BHCS", "at": [250, 1040]},
+        {"type": "note", "title": "BOTTOM FIRST",
+         "lines": ["Mount the bottom before the PCB", "goes in. The PCB covers the screws."], "at": [1180, 1180]}
+      ]
+    },
+    {
+      "name": "controller_install_pcb",
+      "show": ["scale_shield_body_assembly:1", "scale_shield_upper_assembly:1", "OpenTrickler v2.0.1 assembly",
+               "fx_shield_mount_case v39:1+"],
+      "hide": ["M3x8 SHCS v1:1#2", "opentrickler_assembly_base", "handle1", "handle2", "opper",
+               "side_mnt_top", "M3x40 SHCS"],
+      "explode": [{"match": "fx_shield_mount_case v39:1+pico_expansion_board_v2", "offset_mm": [-35, 0, 0]}],
+      "camera": {"direction": [-1.0, -0.8, 0.7]},
+      "labels": [
+        {"type": "note", "title": "LEAVE THE LID OFF",
+         "lines": ["The PCB sits on the four corner posts.", "The lid goes on after the wiring."], "at": [1180, 1180]}
+      ]
+    },
+    {
+      "name": "controller_install_lid",
+      "show": ["scale_shield_body_assembly:1", "scale_shield_upper_assembly:1", "OpenTrickler v2.0.1 assembly",
+               "fx_shield_mount_case v39:1+", "display_adapter", "OpenTrickler Display Case", "M3x8 SHCS v1:2"],
+      "hide": ["opentrickler_assembly_base", "handle1", "handle2", "opper",
+               "btt_top", "fly_top", "Bigtreetech", "M3x30 SHCS"],
+      "explode": [
+        {"match": "fx_shield_mount_case v39:1+M3x40 SHCS", "offset_mm": [-75, 0, 0]},
+        {"match": "side_mnt_top", "offset_mm": [-30, 0, 0]}
+      ],
+      "highlight": ["fx_shield_mount_case v39:1+M3x40 SHCS"],
+      "camera": {"direction": [-1.0, -0.8, 0.7]},
+      "labels": [
+        {"type": "pill", "text": "M3x40 SHCS", "at": [270, 980]},
+        {"type": "note", "title": "AFTER THE WIRING",
+         "lines": ["Fit the lid only when every", "cable is connected."], "at": [1250, 1180]}
+      ]
+    }
+  ]
+}
