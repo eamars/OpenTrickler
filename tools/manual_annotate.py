@@ -20,6 +20,8 @@ FONT = Path(__file__).parent / 'fonts' / 'Nunito[wght].ttf'
 PILL_SIZE = 34              # px at 1920 wide
 NOTE_SIZE = 30
 MARGIN = 40                 # px of clear paper between any label and the drawing
+GHOST = 735                 # r+g+b from here up is paper: Fusion leaves a faint grey mirror image
+                            # of the model under it (measured 750-764 of 765)
 
 
 def font(size):
@@ -42,6 +44,8 @@ def recolour(img):
             if b > r + 60 and b > 150:
                 k = min(1.0, (r + g + b) / 3 / 175)
                 px[x, y] = tuple(int(HL[i] * k) for i in range(3))
+            elif r + g + b >= GHOST:
+                px[x, y] = BG
             else:
                 px[x, y] = (r * BG[0] // 255, g * BG[1] // 255, b * BG[2] // 255)
     return ink
@@ -88,8 +92,10 @@ def main(views_path, name, raw, out):
     for label in view.get('labels', []):
         box, f = (pill_box if label['type'] == 'pill' else note_box)(d, label)
         room = clear_room(ink, box)
-        if room <= MARGIN:
-            text = label.get('text') or label.get('title')
+        text = label.get('text') or label.get('title')
+        if box[0] < 0 or box[1] < 0 or box[2] > img.width or box[3] > img.height:
+            problems.append(f'"{text}" at {label["at"]}: runs off the picture (box {list(box)})')
+        elif room <= MARGIN:
             problems.append(f'"{text}" at {label["at"]}: only {room}px from the drawing (need {MARGIN})')
         if label['type'] == 'pill':
             d.rounded_rectangle(box, radius=(box[3] - box[1]) // 2, fill=PILL)
@@ -105,7 +111,7 @@ def main(views_path, name, raw, out):
     img.save(out)
     print('saved', out)
     if problems:
-        print('LABELS TOO CLOSE:\n  ' + '\n  '.join(problems))
+        print('LABELS MISPLACED:\n  ' + '\n  '.join(problems))
         sys.exit(1)
 
 

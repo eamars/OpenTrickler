@@ -11,22 +11,75 @@ Called from a wrapper sent with fusion_mcp_execute (featureType "script"):
 One call sets the view up, writes the PNG and puts the design back as it was, in a finally block,
 so a failed render leaves nothing behind. The document still shows as modified (visibility was
 toggled); it is never saved.
+
+The unit of a view is the body, named by its path: the occurrence's fullPathName, then '+', then
+the body name (a body of the root component is just its name). tree() prints those paths.
 """
 import json
+import re
 
 import adsk.core
 import adsk.fusion
 
 DESIGN_WS = 'FusionSolidEnvironment'
 GROUP_ID = 'manual_view_explode'
+FIT = 0.7  # share of the picture the drawing may fill when the camera is fitted
 
 
 def _design(app):
     return adsk.fusion.Design.cast(app.activeDocument.products.itemByProductType('DesignProductType'))
 
 
-def _matches(occ, patterns):
-    return any(p in occ.fullPathName for p in patterns)
+def _hit(path, patterns):
+    """A pattern is a substring of the path; one ending in a number does not match a longer number
+    (':1' is not ':10')."""
+    return any(re.search(re.escape(p) + r'(?!\d)', path) for p in patterns)
+
+
+def _bodies(root):
+    """Every body of the design: (occurrence or None for the root, native body, path, visible now)."""
+    out = [(None, b, b.name, b.isLightBulbOn) for b in root.bRepBodies]
+    for o in root.allOccurrences:
+        seen = o.isVisible
+        for b in o.component.bRepBodies:
+            out.append((o, b, o.fullPathName + '+' + b.name, seen and b.isLightBulbOn))
+    return out
+
+
+def tree(under='', depth=3):
+    """Print the body paths below a path substring, to write a view from (read-only)."""
+    root = _design(adsk.core.Application.get()).rootComponent
+    for o, b, path, seen in _bodies(root):
+        if under in path and path.count('+') <= depth:
+            bb = (o.bRepBodies.itemByName(b.name) if o else b).boundingBox
+            box = [round(v * 10) for v in (*bb.minPoint.asArray(), *bb.maxPoint.asArray())]
+            print(path, '' if seen else '[hidden]', box)
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _unit(a):
+    n = _dot(a, a) ** 0.5
+    return tuple(v / n for v in a)
+
+
+def _corners_mm(body, matrix):
+    """The 8 corners of a native body's box, placed by its occurrence matrix, in mm."""
+    lo, hi = body.boundingBox.minPoint, body.boundingBox.maxPoint
+    out = []
+    for x in (lo.x, hi.x):
+        for y in (lo.y, hi.y):
+            for z in (lo.z, hi.z):
+                p = adsk.core.Point3D.create(x, y, z)
+                p.transformBy(matrix)
+                out.append((p.x * 10, p.y * 10, p.z * 10))
+    return out
 
 
 def render(views_path, name, out_png):
@@ -47,6 +100,7 @@ def render(views_path, name, out_png):
     c = vp.camera
     cam0 = (c.eye, c.target, c.upVector, c.viewExtents, c.cameraType)
     vis0 = {o.fullPathName: o.isLightBulbOn for o in root.allOccurrences}
+    rootvis0 = [(b, b.isLightBulbOn) for b in root.bRepBodies]
     joints0 = {}
     for i in range(design.allComponents.count):
         comp = design.allComponents.item(i)
@@ -59,76 +113,118 @@ def render(views_path, name, out_png):
         for i in range(design.allComponents.count):
             design.allComponents.item(i).isJointsFolderLightBulbOn = False
 
-        show = view['show']
-        missing = [p for p in show if not any(p in o.fullPathName for o in root.allOccurrences)]
-        if missing:
-            raise ValueError(f'show patterns match nothing: {missing}')
-        # Keep every occurrence under a "show" match, and its ancestors (a hidden parent hides all).
-        shown = {o.fullPathName for o in root.allOccurrences
-                 if _matches(o, show) and not _matches(o, view.get('hide', []))}
-        keep = set(shown)
-        for p in shown:
-            parts = p.split('+')
-            keep.update('+'.join(parts[:i]) for i in range(1, len(parts)))
-        for o in root.allOccurrences:
-            want = o.fullPathName in keep
-            if o.isLightBulbOn != want:
-                o.isLightBulbOn = want
+        # --- which bodies this view draws, and where
+        show, hide = view['show'], view.get('hide', [])
+        explode, highlight = view.get('explode', []), view.get('highlight', [])
+        bodies = _bodies(root)
+        # A view never shows what the owner has hidden in the design (alternative parts).
+        wanted = [(o, b, path) for o, b, path, seen in bodies
+                  if seen and _hit(path, show) and not _hit(path, hide)]
+        for kind, patterns in (('show', show), ('highlight', highlight),
+                               ('explode', [e['match'] for e in explode])):
+            for p in patterns:
+                if not any(_hit(path, [p]) for _, _, path in wanted):
+                    known = any(_hit(path, [p]) for _, _, path, _ in bodies)
+                    raise ValueError(f'{kind} pattern "{p}" matches ' + (
+                        'only bodies that are hidden in the design or left out of this view'
+                        if known else 'nothing'))
 
-        # Exploded parts: joints snap moved occurrences back, so hide the real part and draw a
-        # temporary copy at the offset (custom graphics; not part of the design).
+        def offset_of(path):
+            for e in explode:
+                if _hit(path, [e['match']]):
+                    return e['offset_mm']
+            return None
+
+        # An occurrence is drawn by Fusion itself only when all its lit bodies stay in place.
+        # Otherwise it is switched off and what is wanted below it is drawn as temporary copies
+        # (custom graphics; not part of the design). Joints snap a moved occurrence back, so
+        # exploded parts cannot simply be moved.
+        in_place = {}
+        for o, b, path in wanted:
+            if o and offset_of(path) is None:
+                in_place.setdefault(o.fullPathName, set()).add(b.name)
+        split = [o.fullPathName for o in root.allOccurrences
+                 if {b.name for b in o.component.bRepBodies if b.isLightBulbOn}
+                 != in_place.get(o.fullPathName, set())
+                 and any(b.isLightBulbOn for b in o.component.bRepBodies)]
+
+        def copied(o, path):
+            if offset_of(path) is not None:
+                return True
+            return o is not None and any((o.fullPathName + '+').startswith(s + '+') for s in split)
+
+        lit = set()
+        for o, b, path in wanted:
+            if o and not copied(o, path):
+                parts = o.fullPathName.split('+')
+                lit.update('+'.join(parts[:i]) for i in range(1, len(parts) + 1))
+
         for i in range(root.customGraphicsGroups.count - 1, -1, -1):
             if root.customGraphicsGroups.item(i).id == GROUP_ID:
                 root.customGraphicsGroups.item(i).deleteMe()
         grp = root.customGraphicsGroups.add()
         grp.id = GROUP_ID
         tbm = adsk.fusion.TemporaryBRepManager.get()
-        highlight = view.get('highlight', [])
-        to_select = []
-        moved = set()
-        for move in view.get('explode', []):
-            dx, dy, dz = (v / 10 for v in move['offset_mm'])  # API units are cm
-            hits = [o for o in root.allOccurrences
-                    if move['match'] in o.fullPathName and o.childOccurrences.count == 0
-                    and o.fullPathName in shown]
-            if not hits:
-                raise ValueError(f"explode match finds nothing: {move['match']}")
-            for o in hits:
-                m = o.transform2
+        to_select, corners, marks, n_copies = [], [], {}, 0
+        for o, b, path in wanted:
+            m = o.transform2 if o else adsk.core.Matrix3D.create()
+            off = offset_of(path)
+            if off:
                 t = m.translation
-                t.x += dx; t.y += dy; t.z += dz
+                t.x += off[0] / 10; t.y += off[1] / 10; t.z += off[2] / 10  # API units are cm
                 m.translation = t
-                for b in range(o.component.bRepBodies.count):
-                    body = o.component.bRepBodies.item(b)
-                    if not body.isLightBulbOn:
-                        continue
-                    cg = grp.addBRepBody(tbm.copy(body))
-                    cg.transform = m
-                    if _matches(o, highlight):
-                        to_select.append(cg)
-                o.isLightBulbOn = False
-                moved.add(o.fullPathName)
-        # Highlighted parts that were not exploded are selected in place.
+            entity = (o.bRepBodies.itemByName(b.name) if o else b)
+            if copied(o, path):
+                entity = grp.addBRepBody(tbm.copy(b))
+                entity.transform = m
+                n_copies += 1
+            pts = _corners_mm(b, m)
+            corners += pts
+            for p in highlight:
+                if _hit(path, [p]):
+                    marks.setdefault(p, []).extend(pts)
+                    to_select.append(entity)
+        keep_root = {b.name for o, b, path in wanted if o is None and not copied(o, path)}
+        for b, _ in rootvis0:
+            if b.isLightBulbOn != (b.name in keep_root):
+                b.isLightBulbOn = b.name in keep_root
         for o in root.allOccurrences:
-            if o.fullPathName not in moved and o.isVisible and o.childOccurrences.count == 0 \
-                    and _matches(o, highlight):
-                to_select.append(o)
+            want = o.fullPathName in lit
+            if o.isLightBulbOn != want:
+                o.isLightBulbOn = want
+
+        # --- camera: orthographic, fitted to what is drawn unless the view pins it
+        cv = view['camera']
+        d = _unit(cv['direction'])                      # from target to eye
+        right = _unit(_cross(cv.get('up', [0, 0, 1]), d))
+        up = _cross(d, right)
+        xs = [_dot(p, right) for p in corners]
+        ys = [_dot(p, up) for p in corners]
+        zs = [_dot(p, d) for p in corners]
+        mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (min(zs) + max(zs)) / 2)
+        target = cv.get('target_mm') or [right[i] * mid[0] + up[i] * mid[1] + d[i] * mid[2]
+                                         for i in range(3)]
+        # viewExtents is the height of the picture in cm (measured: a 179.4 mm ring is 863 px
+        # of 1440 at extents 30, 431 px at 60; the same at 1000x1000 and 2000x800).
+        extents = cv.get('extents') or max(max(ys) - min(ys),
+                                           (max(xs) - min(xs)) * height / width) / FIT / 10
+        scale = height / (extents * 10)                 # px per mm
+
+        def px_box(pts):
+            u = [width / 2 + (_dot(p, right) - _dot(target, right)) * scale for p in pts]
+            v = [height / 2 - (_dot(p, up) - _dot(target, up)) * scale for p in pts]
+            return [round(min(u)), round(min(v)), round(max(u)), round(max(v))]
 
         vp.visualStyle = adsk.core.VisualStyles.WireframeWithVisibleEdgesOnlyVisualStyle
-        cv = view['camera']
         cam = vp.camera
-        tgt = adsk.core.Point3D.create(*(v / 10 for v in cv['target_mm']))
-        d = adsk.core.Vector3D.create(*cv['direction'])
-        d.normalize()
-        d.scaleBy(150)
-        eye = tgt.copy()
-        eye.translateBy(d)
+        tgt = adsk.core.Point3D.create(*(v / 10 for v in target))
+        eye = adsk.core.Point3D.create(*(target[i] / 10 + d[i] * 150 for i in range(3)))
         cam.target = tgt
         cam.eye = eye
-        cam.upVector = adsk.core.Vector3D.create(*cv.get('up', [0, 0, 1]))
+        cam.upVector = adsk.core.Vector3D.create(*up)
         cam.cameraType = adsk.core.CameraTypes.OrthographicCameraType
         cam.isFitView = False
-        cam.viewExtents = cv['extents']
+        cam.viewExtents = extents
         vp.camera = cam
 
         # The blue is Fusion's selection highlight, as in the hand-made manual.
@@ -139,7 +235,14 @@ def render(views_path, name, out_png):
         vp.refresh()
         if not vp.saveAsImageFile(out_png, width, height):
             raise RuntimeError('saveAsImageFile failed')
-        print(f'{name}: {len(moved)} exploded, {len(to_select)} highlighted -> {out_png}')
+        print(f'{name}: {len(wanted)} bodies ({n_copies} as copies), {len(to_select)} highlighted'
+              f' -> {out_png}')
+        print(f'camera: target_mm {[round(v, 1) for v in target]}, extents {round(extents, 1)},'
+              f' {round(scale, 2)} px/mm')
+        # Boxes are of the parts' bounding boxes, so a little larger than the lines drawn.
+        print(f'drawing px box {px_box(corners)} of {width}x{height}')
+        for p, pts in marks.items():
+            print(f'highlight "{p}" px box {px_box(pts)}')
     finally:
         ui.activeSelections.clear()
         for i in range(root.customGraphicsGroups.count - 1, -1, -1):
@@ -149,6 +252,9 @@ def render(views_path, name, out_png):
             want = vis0.get(o.fullPathName)
             if want is not None and o.isLightBulbOn != want:
                 o.isLightBulbOn = want
+        for b, want in rootvis0:
+            if b.isLightBulbOn != want:
+                b.isLightBulbOn = want
         for i in range(design.allComponents.count):
             comp = design.allComponents.item(i)
             want = joints0.get(comp.id)
@@ -164,4 +270,5 @@ def render(views_path, name, out_png):
         vp.refresh()
         now = {o.fullPathName: o.isLightBulbOn for o in root.allOccurrences}
         bad = [p for p, v in vis0.items() if now.get(p, v) != v]
+        bad += [b.name for b, v in rootvis0 if b.isLightBulbOn != v]
         print(f'restored: workspace {ws0}, visibility mismatches {len(bad)}')

@@ -27,8 +27,19 @@ The render never changes the design and the annotate step never needs Fusion, so
 
 ## The path
 
-1. **Read the component tree** with a read-only script (`readOnly: true`): walk `root.occurrences` and print `fullPathName`, `isLightBulbOn`, body count. Hardware is named by size (`M3x12 SHCS v1:3`, `M3 Threaded Insert v1:7`); that name is also the label text, minus the ` v1:n`.
-2. **Find each part's place**: print `o.boundingBox` (cm) and `o.transform2` for the parts of the step. The install direction follows from where the screw head sits relative to the part (in v3 the lower-assembly screws go in from below).
+1. **Read the step's part of the tree** with a read-only script (`readOnly: true`). `fmv.tree(under, depth)` prints every body path that contains `under`, down to `depth` levels, with `[hidden]` where the design hides it and its box in mm (min x, y, z, max x, y, z):
+
+   ```python
+   import sys, importlib
+   sys.path.insert(0, r'C:/workspace/OpenTrickler/tools')
+   import fusion_manual_view as fmv; importlib.reload(fmv)
+
+   def run(_context: str):
+       fmv.tree('scale_shield_lower_assembly', 3)
+   ```
+
+   Always give `under`: the whole design is about 600 occurrences and overflows the tool result. Start with `fmv.tree('', 1)` for the top level. Hardware is named by size (`M3x12 SHCS v1:3`, `M3 Threaded Insert v1:7`).
+2. **Find the install direction** from the boxes: a screw goes in from the side its head is on (in v3 the lower-assembly screws go in from below).
 3. **Write the view** in `manual_views.json` (format below).
 4. **Render** by sending this wrapper with `fusion_mcp_execute`, `featureType: "script"`:
 
@@ -42,15 +53,16 @@ The render never changes the design and the annotate step never needs Fusion, so
                   'fx_shield_lower_assembly', r'<scratchpad>/raw.png')
    ```
 
-   It must print `restored: ... visibility mismatches 0`. Look at the raw PNG with the Read tool and adjust the camera before labelling.
+   It must print `restored: ... visibility mismatches 0`. It also prints the camera it fitted and, in pixels of the picture, the box of the whole drawing and of each highlighted group; place the labels from those numbers. Look at the raw PNG with the Read tool and change the view `direction` if parts hide each other.
 5. **Annotate**:
 
    ```bash
    venv/Scripts/python.exe tools/manual_annotate.py "STL/A&D FX Shield/manual_views.json" fx_shield_lower_assembly <scratchpad>/raw.png <scratchpad>/out.png
    ```
 
-   It exits non-zero with `LABELS TOO CLOSE` when a label sits within 40 px of the drawing, and names the label. Move it (or widen the camera) and run again; re-annotating does not need Fusion.
+   It exits non-zero with `LABELS MISPLACED` when a label sits within 40 px of the drawing or runs off the picture, and names the label. Move it and run again; re-annotating does not need Fusion.
 6. **Show the owner** the result (SendUserFile) before it replaces anything under `resources/`. Only when they accept, write it to `STL/<assembly>/resources/<name>.png`, the file name the README already links. Commit only when asked.
+7. **For a new step, write its README text with the picture**, in the form the READMEs already use: one sentence that gives the count and size of the hardware and links each printed part's STL (`Use 4x M3x12 SHCS to join [a.stl](a.stl) and [b.stl](b.stl).`), then the picture. Heatset inserts get their own step under "Component Prep" before the screws that use them. Count the hardware from the tree, and add it to the README's BOM and the part to its print table.
 
 ## How the render works, and why
 
@@ -58,12 +70,14 @@ Each point cost a failed render before it was found.
 
 - **Design workspace for the capture.** In the Animation workspace the viewport draws from the storyboard and ignores visibility set through the API. The script switches to `FusionSolidEnvironment`, renders, and switches back.
 - **Fetch the viewport after switching workspace.** A viewport taken before the switch renders a blank white image.
-- **Explode with temporary copies, not by moving parts.** Joints snap a moved occurrence straight back (`transform2` is accepted and silently undone). The script hides the real part and draws a copy of its bodies at the offset as custom graphics (`TemporaryBRepManager.copy` + `CustomGraphicsGroup.addBRepBody`). Custom graphics are not saved with the design.
+- **The unit is the body, not the occurrence.** Several printed parts are bodies of one component (the controller enclosure's top and bottom; the display case's bottom and two alternative tops), and two loose bodies sit in the root component. A view that could only name occurrences could not pull the enclosure halves apart, and drew the root bodies into every picture.
+- **Explode with temporary copies, not by moving parts.** Joints snap a moved occurrence straight back (`transform2` is accepted and silently undone). The script hides the real part and draws a copy of its bodies at the offset as custom graphics (`TemporaryBRepManager.copy` + `CustomGraphicsGroup.addBRepBody`). Custom graphics are not saved with the design. The same copies draw an occurrence of which only some bodies are wanted: the occurrence is switched off and the wanted bodies below it are drawn as copies in place. Only root bodies have their own light bulb toggled.
+- **What the design hides stays hidden.** Alternative parts (the unused rotary tubes) are switched off in the design; a `show` pattern does not switch them on. A pattern that matches only hidden bodies is an error.
 - **The blue is Fusion's selection highlight**, the owner's own method: the script adds the highlighted parts (or their copies) to `ui.activeSelections` and `saveAsImageFile` draws them blue. A colour set on the custom graphics was tried first: in wireframe style it only tints the edges, with no fill.
-- **A hidden parent hides everything below it**, so the script keeps every ancestor of a shown part lit.
+- **A hidden parent hides everything below it**, so the script keeps every ancestor of a part Fusion draws lit.
 - **Joint glyphs are hidden** through `isJointsFolderLightBulbOn` on every component; otherwise they print as small icons all over the line art.
-- **Restore in `finally`**: selection, custom graphics, visibility (parents first), joint folders, workspace, visual style and camera. A failed render leaves nothing behind.
-- **Camera**: orthographic, `target_mm` and a view `direction` (from target to eye) in design axes, `up` +Z. `viewExtents` does not scale the picture linearly or predictably; try a value, look, adjust (24 crops the lower assembly tight, 30 leaves room for labels at 1920x1440). Fit-to-view ignores the exploded copies, so it is not used.
+- **Restore in `finally`**: selection, custom graphics, visibility (parents first, then root bodies), joint folders, workspace, visual style and camera. A failed render leaves nothing behind.
+- **Camera**: orthographic, a view `direction` (from target to eye) in design axes, `up` +Z. The script fits the rest itself: it projects the box of every drawn body, exploded ones at their offset, centres on them and sizes the picture so the drawing fills at most 70% of it, which leaves paper for labels. Fusion's own fit-to-view ignores the exploded copies. `viewExtents` is the height of the picture in cm (measured: a 179.4 mm ring is 863 px of 1440 at 30 and 431 px at 60, the same in a 1000x1000 and a 2000x800 picture), so a pixel position follows from a position in mm. Measured with Fusion's window wider than tall; not checked for a tall window or a picture taller than wide.
 - **Units**: the spec is in mm; the Fusion API works in cm (the script converts).
 
 ## manual_views.json
@@ -77,16 +91,18 @@ Each point cost a failed render before it was found.
    "explode": [{"match": "scale_pan_cover:1", "offset_mm": [0, 0, -30]},
                {"match": "M3x12 SHCS", "offset_mm": [0, 0, -110]}],
    "highlight": ["M3x12 SHCS"],
-   "camera": {"target_mm": [80, 36, -95], "direction": [0.9, -1.3, -0.75], "extents": 30},
-   "labels": [{"type": "pill", "text": "M3x12 SHCS", "at": [400, 1170]},
+   "camera": {"direction": [0.9, -1.3, -0.75]},
+   "labels": [{"type": "pill", "text": "M3x12 SHCS", "at": [440, 1170]},
               {"type": "note", "title": "SCREW FROM BELOW",
                "lines": ["Screws pass through the base ring and", "pan cover into the shield's inserts."],
                "at": [1330, 1180]}]}]}
 ```
 
 - `name` is the PNG name under `resources/` without `.png`.
-- `show`, `hide`, `explode.match`, `highlight` are substrings of the occurrence `fullPathName` (`A&D FX Shield with LED v11:1+scale_shield_lower_assembly:1+M3x12 SHCS v1:1`). Leave Fusion's `v11` version suffixes out where you can; they change when the owner saves a linked design. The script fails when a pattern matches nothing.
-- `offset_mm` moves the part along its install axis, away from where it goes. Stack the offsets in assembly order so each part is clear of the next (the screws end up furthest out).
+- `show`, `hide`, `explode.match`, `highlight` are substrings of a body path: the occurrence `fullPathName`, `+`, the body name (`A&D FX Shield with LED v11:1+scale_shield_lower_assembly:1+M3x12 SHCS v1:1+Body1`, `OpenTrickler_pico_expansion_board_fx_shield_mount_case v39:1+pico_expansion_board_enclosure_side_mnt_top`); a root body is its name alone (`display_adapter`). A pattern that ends in a number does not match a longer number: `Insert v1:1` is not `Insert v1:10`. Leave Fusion's `v11` version suffixes out where you can; they change when the owner saves a linked design. The script fails when a pattern matches nothing in the view.
+- A view draws the bodies that match `show` and not `hide`. Nothing else appears.
+- `offset_mm` moves the part along its install axis, away from where it goes, in the axes of the open design. Stack the offsets in assembly order so each part is clear of the next (the screws end up furthest out). A body takes the first `explode` entry it matches. A sub-assembly that sits tilted in the open design (the display case does) has no design axis along its install direction; work the offset out from its `transform2`.
+- `camera.direction` is all a view needs. `target_mm`, `extents` and `up` are there to pin a view the fit gets wrong.
 - Label `at` is in pixels of the rendered image: a pill's centre, a note's top-left.
 
 ## The visual style
@@ -95,7 +111,7 @@ Read from the Voron 2.4r2 manual (`Assembly_Manual_2.4r2.pdf`, pages 31, 37, 39,
 
 **Drawing**
 - Line art only: Fusion's "wireframe with visible edges only", thin black edges, no shading, no hidden lines.
-- Page off-white `#F7F8FA`, not white (the annotate step multiplies the white paper to it; black lines stay black).
+- Page off-white `#F7F8FA`, not white (the annotate step multiplies the white paper to it; black lines stay black). Fusion leaves a faint grey mirror image of the model under it in the raw render; the annotate step turns anything that faint into paper.
 - Only the parts of this step. Earlier steps' parts only when the new part goes onto them.
 - Parts pulled apart along the install axis, in the order they go together; each hardware item sits just out of its hole, in line with it.
 - Isometric-like view, orthographic, looking at the side the hardware goes in from (from below for screws that go in from below).
@@ -105,7 +121,7 @@ Read from the Voron 2.4r2 manual (`Assembly_Manual_2.4r2.pdf`, pages 31, 37, 39,
 
 **Hardware pill** (one per hardware type in the picture, not per piece)
 - Fully rounded pill, fill `#77A5D7`, white text, Nunito Regular (`tools/fonts/Nunito[wght].ttf`, SIL OFL; licence beside it).
-- Text is the hardware name as in the BOM: `M3x12 SHCS`, `M3x6 BHCS`, `Heatset Insert`. Size only, no count; the README text gives the count.
+- Text is the hardware name as in the BOM: `M3x12 SHCS`, `M3x6 BHCS`, `Heatset Insert` (the design calls it `M3 Threaded Insert`). Size only, no count; the README text gives the count.
 - Placed next to the group it names, in clear paper; no leader line. At least 40 px from any drawn line (the script checks); the owner's feedback on the first try was that text must sit away from the part.
 
 **Note** (only when the picture alone could mislead)
