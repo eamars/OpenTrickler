@@ -9,4 +9,9 @@ Depending on the make/model of the scale you're using, you need to follow the pr
 | [OpenTrickler](../STL/OpenTrickler/README.md)                 | ✔️ | ✔️         |
 | [Powder Hopper](../STL/Powder%20Hopper/README.md)             | ✔️                             | ✔️         |
 
+Start with the manual of your scale. It gives the order of assembly and tells you when to build the OpenTrickler and the Powder Hopper.
+
+## BOM
+
+Each manual above lists the parts to print, the hardware and the tools it needs.
 
