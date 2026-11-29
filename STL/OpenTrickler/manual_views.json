@@ -1,0 +1,1489 @@
+{
+ "size": [
+  1920,
+  1440
+ ],
+ "views": [
+  {
+   "name": "open_trickler_rear_body_install_heatset_inserts",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:5",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:6",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:7",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:8",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8"
+   ],
+   "camera": {
+    "direction": [
+     0.75,
+     -1.0,
+     -0.6
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "Heatset Insert",
+     "at": [
+      840,
+      240
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_rear_body_install_heatset_inserts_sides",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:1",
+     "offset_mm": [
+      -18,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:3",
+     "offset_mm": [
+      -18,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:2",
+     "offset_mm": [
+      18,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "RearBody v62:1+M3 Threaded Insert v1:4",
+     "offset_mm": [
+      18,
+      0,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4"
+   ],
+   "camera": {
+    "direction": [
+     0.75,
+     -1.0,
+     -0.6
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "Heatset Insert",
+     "at": [
+      1710,
+      360
+     ]
+    },
+    {
+     "type": "note",
+     "title": "OPTIONAL",
+     "lines": [
+      "Only for parts mounted to the sides,",
+      "such as the weight holder."
+     ],
+     "at": [
+      1200,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_rear_body_install_bearings",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+ NSK 6804",
+     "offset_mm": [
+      0,
+      -45,
+      0
+     ]
+    },
+    {
+     "match": "RearBody v62:1+6801 Bearing",
+     "offset_mm": [
+      0,
+      -45,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing"
+   ],
+   "camera": {
+    "direction": [
+     0.75,
+     -1.0,
+     0.55
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "6804 Bearing",
+     "at": [
+      480,
+      960
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "6801 Bearing",
+     "at": [
+      780,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_rear_body_install_rear_volume_reduction_insert_top",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back",
+     "offset_mm": [
+      0,
+      0,
+      75
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back"
+   ],
+   "camera": {
+    "direction": [
+     0.75,
+     -1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_rear_body_install_rear_volume_reduction_insert_bottom",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front",
+     "offset_mm": [
+      0,
+      -45,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front"
+   ],
+   "camera": {
+    "direction": [
+     0.75,
+     -1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_rear_body_install_rear_door",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front",
+    "RearBody v62:1+OpenTrickler_FrontRearDoor"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+OpenTrickler_FrontRearDoor",
+     "offset_mm": [
+      0,
+      0,
+      75
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+OpenTrickler_FrontRearDoor"
+   ],
+   "camera": {
+    "direction": [
+     0.75,
+     -1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_rear_body_install_motors",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front",
+    "RearBody v62:1+OpenTrickler_FrontRearDoor",
+    "RearBody v62:1+VORON2.4_Assembly_NEMA17",
+    "RearBody v62:1+M3x8 BHCS",
+    "RearBody v62:1+PWF3"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+M3x8 BHCS",
+     "offset_mm": [
+      0,
+      32,
+      0
+     ]
+    },
+    {
+     "match": "RearBody v62:1+PWF3",
+     "offset_mm": [
+      0,
+      18,
+      0
+     ]
+    },
+    {
+     "match": "RearBody v62:1+VORON2.4_Assembly_NEMA17",
+     "offset_mm": [
+      0,
+      -40,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+M3x8 BHCS",
+    "RearBody v62:1+PWF3"
+   ],
+   "camera": {
+    "direction": [
+     -0.6,
+     1.0,
+     0.5
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M3x8 BHCS",
+     "at": [
+      750,
+      1080
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "Shim Washer",
+     "at": [
+      780,
+      1200
+     ]
+    },
+    {
+     "type": "note",
+     "title": "DO NOT TIGHTEN YET",
+     "lines": [
+      "The motors must still slide",
+      "left to right."
+     ],
+     "at": [
+      1260,
+      1200
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_rear_body_install_pulley",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front",
+    "RearBody v62:1+OpenTrickler_FrontRearDoor",
+    "RearBody v62:1+VORON2.4_Assembly_NEMA17",
+    "RearBody v62:1+M3x8 BHCS",
+    "RearBody v62:1+PWF3",
+    "RearBody v62:1+ 40T GT2 Pulley"
+   ],
+   "explode": [
+    {
+     "match": "RearBody v62:1+ 40T GT2 Pulley",
+     "offset_mm": [
+      0,
+      28,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "RearBody v62:1+ 40T GT2 Pulley"
+   ],
+   "camera": {
+    "direction": [
+     -0.6,
+     1.0,
+     0.5
+    ]
+   },
+   "labels": [
+    {
+     "type": "note",
+     "title": "DO NOT TIGHTEN YET",
+     "lines": [
+      "The pulley position is adjusted",
+      "in a later step."
+     ],
+     "at": [
+      1230,
+      1200
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_rear_body_overview",
+   "show": [
+    "RearBody v62:1+rear_body",
+    "RearBody v62:1+M3 Threaded Insert v1:5",
+    "RearBody v62:1+M3 Threaded Insert v1:6",
+    "RearBody v62:1+M3 Threaded Insert v1:7",
+    "RearBody v62:1+M3 Threaded Insert v1:8",
+    "RearBody v62:1+M3 Threaded Insert v1:1",
+    "RearBody v62:1+M3 Threaded Insert v1:3",
+    "RearBody v62:1+M3 Threaded Insert v1:2",
+    "RearBody v62:1+M3 Threaded Insert v1:4",
+    "RearBody v62:1+ NSK 6804",
+    "RearBody v62:1+6801 Bearing",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Back",
+    "RearBody v62:1+OpenTrickler_RearVolumeReducer_v2 v51:1+RearVolumeReducer_Front",
+    "RearBody v62:1+OpenTrickler_FrontRearDoor",
+    "RearBody v62:1+VORON2.4_Assembly_NEMA17",
+    "RearBody v62:1+M3x8 BHCS",
+    "RearBody v62:1+PWF3",
+    "RearBody v62:1+ 40T GT2 Pulley"
+   ],
+   "explode": [],
+   "highlight": [],
+   "camera": {
+    "direction": [
+     -0.6,
+     1.0,
+     0.5
+    ]
+   },
+   "labels": [],
+   "style": "shaded"
+  },
+  {
+   "name": "open_trickler_front_body_install_heatset_inserts",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+     "offset_mm": [
+      0,
+      0,
+      -18
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+     "offset_mm": [
+      18,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+     "offset_mm": [
+      -18,
+      0,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     -0.6
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "Heatset Insert",
+     "at": [
+      810,
+      240
+     ]
+    },
+    {
+     "type": "note",
+     "title": "SIDE INSERTS ARE OPTIONAL",
+     "lines": [
+      "The two inserts in the sides are",
+      "only for the servo gate."
+     ],
+     "at": [
+      1230,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "install_servo_hangers",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+     "offset_mm": [
+      42,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+left_servo_hanger",
+     "offset_mm": [
+      20,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+     "offset_mm": [
+      -42,
+      0,
+      0
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+right_servo_hanger",
+     "offset_mm": [
+      -20,
+      0,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     -0.6
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M3x12 SHCS",
+     "at": [
+      900,
+      180
+     ]
+    },
+    {
+     "type": "note",
+     "title": "OPTIONAL: SERVO GATE",
+     "lines": [
+      "The dot on each hanger faces",
+      "the servo motor."
+     ],
+     "at": [
+      1230,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "install_spur_gear",
+   "show": [
+    "FrontBody_with_shutter v140:1+ServoGearAssembly:1+MG90S",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly:1+spur_gear",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly:1+M2.5X3.5 BHCS"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+ServoGearAssembly:1+M2.5X3.5 BHCS",
+     "offset_mm": [
+      0,
+      0,
+      -26
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+ServoGearAssembly:1+spur_gear",
+     "offset_mm": [
+      0,
+      0,
+      -12
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+ServoGearAssembly:1+spur_gear",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly:1+M2.5X3.5 BHCS"
+   ],
+   "camera": {
+    "direction": [
+     1.0,
+     0.8,
+     -0.6
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M2.5x3.5 BHCS",
+     "at": [
+      1260,
+      330
+     ]
+    },
+    {
+     "type": "note",
+     "title": "OPTIONAL: SERVO GATE",
+     "lines": [
+      "The side with the teeth goes",
+      "against the servo motor."
+     ],
+     "at": [
+      1260,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "install_servo_motors",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly"
+   ],
+   "explode": [
+    {
+     "match": "M2X8 Self-Tapping",
+     "offset_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+ServoGearAssembly",
+     "offset_mm": [
+      0,
+      0,
+      28
+     ]
+    }
+   ],
+   "highlight": [
+    "M2X8 Self-Tapping"
+   ],
+   "camera": {
+    "direction": [
+     -1.0,
+     0.9,
+     0.5
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M2x8 self-tapping",
+     "at": [
+      1110,
+      210
+     ]
+    },
+    {
+     "type": "note",
+     "title": "OPTIONAL: SERVO GATE",
+     "lines": [
+      "The spur gear sits closer to",
+      "the rear of the body."
+     ],
+     "at": [
+      1260,
+      1200
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_front_body_install_bearings",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+ NSK 6804",
+     "offset_mm": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "match": "FrontBody_with_shutter v140:1+6801 Bearing",
+     "offset_mm": [
+      0,
+      45,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "6804 Bearing",
+     "at": [
+      360,
+      630
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "6801 Bearing",
+     "at": [
+      360,
+      750
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_front_body_install_front_volume_reduction_insert_top",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back",
+     "offset_mm": [
+      0,
+      0,
+      75
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_front_body_install_front_volume_reduction_insert_bottom",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front",
+     "offset_mm": [
+      0,
+      45,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_front_body_install_front_door",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontRearDoor"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+OpenTrickler_FrontRearDoor",
+     "offset_mm": [
+      0,
+      0,
+      75
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontRearDoor"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_front_body_install_front_body_cover",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontRearDoor",
+    "FrontBody_with_shutter v140:1+OpenTrickler_front_body_cover"
+   ],
+   "explode": [
+    {
+     "match": "FrontBody_with_shutter v140:1+OpenTrickler_front_body_cover",
+     "offset_mm": [
+      0,
+      45,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "FrontBody_with_shutter v140:1+OpenTrickler_front_body_cover"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_front_body_overview",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:2",
+    "FrontBody_with_shutter v140:1+left_servo_hanger",
+    "FrontBody_with_shutter v140:1+right_servo_hanger",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:1",
+    "FrontBody_with_shutter v140:1+M3x12 SHCS v1:2",
+    "FrontBody_with_shutter v140:1+ServoGearAssembly",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontRearDoor",
+    "FrontBody_with_shutter v140:1+OpenTrickler_front_body_cover"
+   ],
+   "explode": [],
+   "highlight": [],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": [],
+   "style": "shaded"
+  },
+  {
+   "name": "open_trickler_front_body_install_shutter_blank",
+   "show": [
+    "FrontBody_with_shutter v140:1+front_body_with_shutter:1",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:3",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:4",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:5",
+    "FrontBody_with_shutter v140:1+M3 Threaded Insert v1:6",
+    "FrontBody_with_shutter v140:1+ NSK 6804",
+    "FrontBody_with_shutter v140:1+6801 Bearing",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Back",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontVolumeReducer_v2 v19:1+FrontVolumeReducer_Front",
+    "FrontBody_with_shutter v140:1+OpenTrickler_FrontRearDoor",
+    "FrontBody_with_shutter v140:1+OpenTrickler_front_body_cover",
+    "^front_shutter_blank"
+   ],
+   "explode": [
+    {
+     "match": "^front_shutter_blank",
+     "offset_mm": [
+      0,
+      0,
+      -25
+     ]
+    }
+   ],
+   "highlight": [
+    "^front_shutter_blank"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     -0.6
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": [
+    {
+     "type": "note",
+     "title": "WITHOUT THE SERVO GATE",
+     "lines": [
+      "The blank takes the place of",
+      "both shutters."
+     ],
+     "at": [
+      1230,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_body_install_rotary_tubes",
+   "show": [
+    "OpenTrickler_RearBody",
+    "OpenTrickler_LargeRotaryTube",
+    "SmallRotaryTube_LowFlow"
+   ],
+   "hide": [
+    "powder_hopper"
+   ],
+   "explode": [
+    {
+     "match": "OpenTrickler_LargeRotaryTube",
+     "offset_mm": [
+      0,
+      50,
+      0
+     ]
+    },
+    {
+     "match": "SmallRotaryTube_LowFlow",
+     "offset_mm": [
+      0,
+      50,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "OpenTrickler_LargeRotaryTube",
+    "SmallRotaryTube_LowFlow"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_body_install_belt",
+   "show": [
+    "OpenTrickler_RearBody",
+    "OpenTrickler_LargeRotaryTube",
+    "SmallRotaryTube_LowFlow",
+    "gt2_86t",
+    "gt2_82t"
+   ],
+   "hide": [
+    "powder_hopper"
+   ],
+   "explode": [
+    {
+     "match": "gt2_86t",
+     "offset_mm": [
+      0,
+      35,
+      0
+     ]
+    },
+    {
+     "match": "gt2_82t",
+     "offset_mm": [
+      0,
+      35,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "gt2_86t",
+    "gt2_82t"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": [
+    {
+     "type": "note",
+     "title": "DO NOT TENSION YET",
+     "lines": [
+      "Leave the belts loose and the",
+      "pulley set screws undone."
+     ],
+     "at": [
+      1230,
+      1230
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_connect_front_body",
+   "show": [
+    "OpenTrickler v2.0.1 assembly"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "powder_hopper",
+    "left_shutter",
+    "right_shutter",
+    "SmallRotaryTube_HighFlow",
+    "SmallRotaryTube_MidFlow"
+   ],
+   "explode": [
+    {
+     "match": "OpenTrickler_FrontBody_with_shutter",
+     "offset_mm": [
+      0,
+      70,
+      0
+     ]
+    }
+   ],
+   "highlight": [
+    "OpenTrickler_FrontBody_with_shutter v140:1+front_body_with_shutter",
+    "OpenTrickler_FrontBody_with_shutter v140:1+OpenTrickler_front_body_cover"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": [
+    {
+     "type": "note",
+     "title": "ONLY THE TUBES HOLD IT",
+     "lines": [
+      "The two bodies are screwed together",
+      "by the scale shield in the next manual."
+     ],
+     "at": [
+      1170,
+      1170
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open_trickler_install_powder_hopper",
+   "show": [
+    "scale_shield_body_assembly:1",
+    "scale_shield_upper_assembly:1",
+    "OpenTrickler v2.0.1 assembly"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "M3x8 SHCS v1:1#2"
+   ],
+   "explode": [
+    {
+     "match": "powder_hopper",
+     "offset_mm": [
+      0,
+      0,
+      35
+     ]
+    }
+   ],
+   "highlight": [
+    "powder_hopper"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.45
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "pulley_alignment",
+   "show": [
+    "OpenTrickler v2.0.1 assembly"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "powder_hopper",
+    "left_shutter",
+    "right_shutter"
+   ],
+   "explode": [],
+   "highlight": [
+    "OpenTrickler_RearBody v62:1+ 40T GT2 Pulley v16:1",
+    "gt2_82t"
+   ],
+   "camera": {
+    "direction": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "target_mm": [
+     127,
+     22,
+     32
+    ],
+    "extents": 9
+   },
+   "labels": []
+  },
+  {
+   "name": "belt_tensioning",
+   "show": [
+    "OpenTrickler v2.0.1 assembly"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "powder_hopper",
+    "left_shutter",
+    "right_shutter",
+    "OpenTrickler_FrontBody_with_shutter"
+   ],
+   "explode": [],
+   "highlight": [
+    "OpenTrickler_RearBody v62:1+M3x8 BHCS v1:1",
+    "OpenTrickler_RearBody v62:1+M3x8 BHCS v1:2",
+    "OpenTrickler_RearBody v62:1+M3x8 BHCS v1:3",
+    "OpenTrickler_RearBody v62:1+M3x8 BHCS v1:4",
+    "gt2_82t"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": [
+    {
+     "type": "note",
+     "colour": "grey",
+     "title": "FRONT BODY HIDDEN",
+     "lines": [
+      "Loosen the four screws, pull the",
+      "motor to tension the belt, tighten."
+     ],
+     "at": [
+      1200,
+      1260
+     ]
+    }
+   ]
+  },
+  {
+   "name": "place_left_shutter",
+   "show": [
+    "OpenTrickler_FrontBody_with_shutter"
+   ],
+   "hide": [
+    "right_shutter"
+   ],
+   "explode": [],
+   "highlight": [
+    "OpenTrickler_FrontBody_with_shutter v140:1+left_shutter"
+   ],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "labels": []
+  },
+  {
+   "name": "open_trickler_preview",
+   "show": [
+    "OpenTrickler v2.0.1 assembly"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "powder_hopper",
+    "left_shutter",
+    "right_shutter"
+   ],
+   "explode": [],
+   "highlight": [],
+   "camera": {
+    "direction": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "labels": [],
+   "style": "shaded"
+  }
+ ]
+}

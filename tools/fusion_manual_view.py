@@ -190,8 +190,11 @@ def render(views_path, name, out_png):
                 m.translation = t
             entity = (o.bRepBodies.itemByName(b.name) if o else b)
             if copied(key, path):
+                look = entity.appearance if view.get('style') == 'shaded' else None
                 entity = grp.addBRepBody(tbm.copy(b))
                 entity.transform = m
+                if look:   # a copy is plain grey unless it is given the part's appearance
+                    entity.color = adsk.fusion.CustomGraphicsAppearanceColorEffect.create(look)
                 n_copies += 1
             pts = _corners_mm(b, m)
             corners += pts
