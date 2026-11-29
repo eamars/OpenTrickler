@@ -230,7 +230,10 @@ def render(views_path, name, out_png):
             v = [height / 2 - (_dot(p, up) - _dot(target, up)) * scale for p in pts]
             return [round(min(u)), round(min(v)), round(max(u)), round(max(v))]
 
-        vp.visualStyle = adsk.core.VisualStyles.WireframeWithVisibleEdgesOnlyVisualStyle
+        # Line art for the steps; "style": "shaded" for an overview in the model's own colours.
+        vp.visualStyle = (adsk.core.VisualStyles.ShadedWithVisibleEdgesOnlyVisualStyle
+                          if view.get('style') == 'shaded'
+                          else adsk.core.VisualStyles.WireframeWithVisibleEdgesOnlyVisualStyle)
         cam = vp.camera
         tgt = adsk.core.Point3D.create(*(v / 10 for v in target))
         eye = adsk.core.Point3D.create(*(target[i] / 10 + d[i] * 150 for i in range(3)))

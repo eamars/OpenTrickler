@@ -130,7 +130,10 @@ def main(views_path, name, raw, out):
     spec = json.loads(Path(views_path).read_text(encoding='utf-8'))
     view = next(v for v in spec['views'] if v['name'] == name)
     img = Image.open(raw).convert('RGB')
-    ink = recolour(img)
+    if view.get('style') == 'shaded':   # an overview keeps the model's colours; only labels are added
+        ink = img.convert('L').point(lambda v: 255 if v < 250 else 0).convert('1')
+    else:
+        ink = recolour(img)
     if not ink.getbbox():
         sys.exit(f'{raw} is blank: the render showed nothing (check "show" and the camera)')
     d = ImageDraw.Draw(img)
