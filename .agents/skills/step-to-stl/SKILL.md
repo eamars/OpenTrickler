@@ -43,9 +43,10 @@ Run every command from the repo root with `venv/Scripts/python.exe`. Every comma
    | Printed parts | Folder |
    |---|---|
    | The shield itself | `STL/A&D FX Shield` |
-   | Display case halves and `display_adapter` | `STL/Electronics/Mini 12864 Case` |
-   | Pico expansion board enclosure, top and bottom | `STL/Electronics/Controller` |
+   | Display case halves and `display_adapter` | `STL/A&D FX Shield/Mini 12864 Case` |
+   | Pico expansion board enclosure, top and bottom | `STL/A&D FX Shield/Controller` |
    | `front_shutter_blank` (for people who do not want the shutter gate) | `STL/OpenTrickler/ServoGate` |
+   | Neopixel LED mod: front body and front volume reducer with the LED pocket and cable channels (component `front_body_led_mod`) | `STL/OpenTrickler/NeopixelLED`, from its own `CAD/front_body_led_mod.step` |
    | `opentrickler_assembly_base`, `handle1`, `handle2` | left out |
 
    The owner moves published files between folders by hand. When a file has moved, move its manifest line to a manifest in the new folder and run `check` there; do not export it again.
@@ -133,7 +134,7 @@ Each of these cost a wrong or broken file before it was found.
 - Changed: `scale_shield`, `trickler_adapter_plate`, `front_discharger_mount`. Each kept its published orientation (`+Z`, `-Z`, `+Z`).
 - Unchanged in the CAD, but the 2023 STL was older than the CAD: `scale_base_adapter_ring` (the CAD has two lug cuts the old file lacked).
 - Unchanged and identical to the published file: the other ten. They were written again from the v3 STEP so the whole folder has one source and one quality.
-- New, display: `display_adapter` (`-Z`, the owner's choice), `mini_12864_display_bottom` (`+Z`), `mini_12864_display_btt_top` (`-Z`), and, after a second export of the STEP, `mini_12864_display_fly_top` (`-Z`, front face on the bed like its BTT sibling). First written to the shield folder, then moved by the owner to `STL/Electronics/Mini 12864 Case`.
-- New, controller: `pico_expansion_board_enclosure_side_mnt_bottom` (`+Z`) and `pico_expansion_board_enclosure_side_mnt_top` (`-Z`), both open side up, in `STL/Electronics/Controller`.
+- New, display: `display_adapter` (`-Z`, the owner's choice), `mini_12864_display_bottom` (`+Z`), `mini_12864_display_btt_top` (`-Z`), and, after a second export of the STEP, `mini_12864_display_fly_top` (`-Z`, front face on the bed like its BTT sibling). First written to the shield folder, then moved to `STL/A&D FX Shield/Mini 12864 Case` (the case fits this shield only).
+- New, controller: `pico_expansion_board_enclosure_side_mnt_bottom` (`+Z`) and `pico_expansion_board_enclosure_side_mnt_top` (`-Z`), both open side up, in `STL/A&D FX Shield/Controller` (this enclosure mounts on this shield only).
 - New, OpenTrickler: `front_shutter_blank` (`+Z`) in `STL/OpenTrickler/ServoGate`.
 - `CAD/OpenTrickler Display Case.step` is the display case on its own. Its three printed bodies were identical to the ones in the shield STEP (`diff --all`), so the manifest reads them from the shield STEP, which also holds `display_adapter`. If the two ever differ, ask the owner which one is current.

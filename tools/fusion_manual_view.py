@@ -235,6 +235,10 @@ def render(views_path, name, out_png):
         vp.refresh()
         if not vp.saveAsImageFile(out_png, width, height):
             raise RuntimeError('saveAsImageFile failed')
+        # The camera, for the annotate step: it places labels given in mm with it.
+        with open(out_png + '.json', 'w', encoding='utf-8') as f:
+            json.dump({'target_mm': list(target), 'right': list(right), 'up': list(up),
+                       'px_per_mm': scale, 'size': [width, height]}, f)
         print(f'{name}: {len(wanted)} bodies ({n_copies} as copies), {len(to_select)} highlighted'
               f' -> {out_png}')
         print(f'camera: target_mm {[round(v, 1) for v in target]}, extents {round(extents, 1)},'

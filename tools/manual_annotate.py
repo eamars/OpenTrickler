@@ -4,6 +4,9 @@
 
 Labels come from the view's "labels" list, in pixels of the rendered image. A label that comes
 closer than MARGIN px to the drawing is an error: the script names it and the clear room around it.
+
+A "path" label draws a cable over the drawing, through points given in mm in design axes
+("points_mm"). It needs the camera the render wrote beside the raw picture (<raw.png>.json).
 """
 import json
 import sys
@@ -16,6 +19,8 @@ PILL = (119, 165, 215)      # hardware callout blue (#77A5D7)
 HL = (160, 190, 230)        # hardware fill, softened from Fusion's selection blue
 RED = (239, 65, 53)         # note heading (#EF4135)
 GREY = (156, 149, 158)      # note body (#9C959E)
+COLOURS = {'red': RED, 'blue': (45, 110, 200), 'grey': GREY}
+PATH_WIDTH = 9              # px, a cable drawn over the picture
 FONT = Path(__file__).parent / 'fonts' / 'Nunito[wght].ttf'
 PILL_SIZE = 34              # px at 1920 wide
 NOTE_SIZE = 30
@@ -69,6 +74,48 @@ def note_box(d, label):
     return (x, y, int(x + w), y + step * len(rows)), f
 
 
+def to_px(cam, p):
+    """A point in mm (design axes) to pixels of the picture, with the camera of the render."""
+    d = [p[i] - cam['target_mm'][i] for i in range(3)]
+    w, h = cam['size']
+    s = cam['px_per_mm']
+    return (w / 2 + sum(d[i] * cam['right'][i] for i in range(3)) * s,
+            h / 2 - sum(d[i] * cam['up'][i] for i in range(3)) * s)
+
+
+def smooth(pts, steps=24):
+    """A Catmull-Rom curve through the points, so a cable bends instead of kinking."""
+    if len(pts) < 3:
+        return pts
+    q = [pts[0]] + pts + [pts[-1]]
+    out = []
+    for i in range(1, len(q) - 2):
+        p0, p1, p2, p3 = q[i - 1], q[i], q[i + 1], q[i + 2]
+        for k in range(steps):
+            t = k / steps
+            out.append(tuple(0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t
+                                    + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t
+                                    + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t ** 3)
+                             for a in range(2)))
+    return out + [pts[-1]]
+
+
+def draw_path(d, cam, label):
+    """A solid cable; "dashed": true for the stretch that runs hidden inside a part."""
+    colour = COLOURS[label.get('colour', 'red')]
+    pts = smooth([to_px(cam, p) for p in label['points_mm']])
+    r = PATH_WIDTH / 2
+    run = 0.0
+    for a, b in zip(pts, pts[1:]):
+        length = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+        for k in range(int(length) + 1):            # a dot every pixel draws a smooth line
+            t = k / max(length, 1)
+            x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+            if not label.get('dashed') or (run + k) % (PATH_WIDTH * 3.5) < PATH_WIDTH * 1.5:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=colour)
+        run += length
+
+
 def clear_room(ink, box):
     """Smallest distance (px, capped at MARGIN) from the box to any ink."""
     x0, y0, x1, y1 = box
@@ -89,7 +136,14 @@ def main(views_path, name, raw, out):
     d = ImageDraw.Draw(img)
 
     problems = []
+    cam_file = Path(str(raw) + '.json')
+    cam = json.loads(cam_file.read_text(encoding='utf-8')) if cam_file.exists() else None
     for label in view.get('labels', []):
+        if label['type'] == 'path':
+            if cam is None:
+                sys.exit(f'{cam_file} is missing: render the view again, a path needs its camera')
+            draw_path(d, cam, label)
+            continue
         box, f = (pill_box if label['type'] == 'pill' else note_box)(d, label)
         room = clear_room(ink, box)
         text = label.get('text') or label.get('title')
@@ -104,7 +158,7 @@ def main(views_path, name, raw, out):
         else:
             x, y = label['at']
             step = int(NOTE_SIZE * 1.5)
-            d.text((x, y), label['title'], font=f, fill=RED)
+            d.text((x, y), label['title'], font=f, fill=COLOURS[label.get('colour', 'red')])
             for i, line in enumerate(label.get('lines', [])):
                 d.text((x, y + step * (i + 1)), line, font=f, fill=GREY)
 

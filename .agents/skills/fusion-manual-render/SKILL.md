@@ -104,6 +104,7 @@ Each point cost a failed render before it was found.
 - `offset_mm` moves the part along its install axis, away from where it goes, in the axes of the open design. Stack the offsets in assembly order so each part is clear of the next (the screws end up furthest out). A body takes the first `explode` entry it matches. A sub-assembly that sits tilted in the open design (the display case does) has no design axis along its install direction; work the offset out from its `transform2`.
 - `camera.direction` is all a view needs. `target_mm`, `extents` and `up` are there to pin a view the fit gets wrong.
 - Label `at` is in pixels of the rendered image: a pill's centre, a note's top-left.
+- A `path` label draws a cable over the drawing: `{"type": "path", "colour": "red", "points_mm": [[x, y, z], ...]}`, through points in mm in design axes, as a smooth curve. `"dashed": true` is for the stretch hidden inside a part. Colours are `red`, `blue`, `grey`; a note takes the same `"colour"` for its heading, so a note can name the cable of its colour. The points are placed with the camera the render writes beside the raw picture (`raw.png.json`), so a path stays on its feature when the view changes. Paths are not checked for clearance. The owner does not model cables: read the openings and channels from the model, draw the route, and have the owner confirm it.
 
 ## The visual style
 
@@ -114,6 +115,7 @@ Read from the Voron 2.4r2 manual (`Assembly_Manual_2.4r2.pdf`, pages 31, 37, 39,
 - Page off-white `#F7F8FA`, not white (the annotate step multiplies the white paper to it; black lines stay black). Fusion leaves a faint grey mirror image of the model under it in the raw render; the annotate step turns anything that faint into paper.
 - Only the parts of this step. Earlier steps' parts only when the new part goes onto them.
 - Parts pulled apart along the install axis, in the order they go together; each hardware item sits just out of its hole, in line with it.
+- When a picture replaces one already in `resources/`, read the old one first and take a similar view, so the manual keeps its look. Close is enough (the owner: "You don't need 100% accurate"); a different view is right when the old one would hide the hardware of the step.
 - Isometric-like view, orthographic, looking at the side the hardware goes in from (from below for screws that go in from below).
 
 **Hardware highlight**
