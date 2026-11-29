@@ -32,8 +32,10 @@ def _design(app):
 
 def _hit(path, patterns):
     """A pattern is a substring of the path; one ending in a number does not match a longer number
-    (':1' is not ':10')."""
-    return any(re.search(re.escape(p) + r'(?!\d)', path) for p in patterns)
+    (':1' is not ':10'). A leading '^' ties it to the start of the path, to name a part at the root
+    whose name also occurs deeper down."""
+    return any(re.search(('^' + re.escape(p[1:]) if p.startswith('^') else re.escape(p)) + r'(?!\d)',
+                         path) for p in patterns)
 
 
 def _occs(root):

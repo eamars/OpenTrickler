@@ -60,9 +60,9 @@ The shield, the controller and the display are built as one unit. Follow the ord
 2. **OpenTrickler.** Build the [OpenTrickler](../OpenTrickler/README.md) body.
 3. **Trickler adapter plate.** Screw the trickler adapter plate and both discharger mounts to the underside of the OpenTrickler body.
 4. **Join.** Mount the OpenTrickler body with its adapter plate onto the shield.
-5. **Controller.** Mount the bottom of the enclosure to the side of the shield, then fit the PCB. Leave the lid off. See [Controller](Controller/).
-6. **Display.** Mount the display adapter and the bottom of the case, then fit the display. Leave the top off. See [Mini 12864 Case](Mini%2012864%20Case/).
-7. **Wiring.** Route the cables through the openings and cable channels to the controller, tuck them through the opening at the edge of the controller PCB and connect them.
+5. **Controller.** Mount the bottom of the enclosure to the side of the shield, then fit the PCB. Leave the lid off. See [Controller](Controller/README.md).
+6. **Display.** Mount the display adapter and the bottom of the case, then fit the display. Leave the top off. See [Mini 12864 Case](Mini%2012864%20Case/README.md).
+7. **Wiring.** Route the cables through the openings and cable channels to the controller, tuck them through the opening at the edge of the controller PCB and connect them. See [Wiring](Controller/README.md#wiring).
 8. **Lids.** Fit the controller lid and the display top.
 9. **Scale pan cover.** Close the shield from below with the scale pan cover and the scale base adapter ring.
 10. **Loose parts.** Weighing pan, powder cup, pan cover, rear discharge cup and the [Powder Hopper](../Powder%20Hopper/README.md).

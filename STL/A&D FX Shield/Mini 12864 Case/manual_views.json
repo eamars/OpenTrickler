@@ -1,0 +1,451 @@
+{
+ "size": [
+  1920,
+  1440
+ ],
+ "views": [
+  {
+   "name": "display_install_heatset_inserts",
+   "show": [
+    "OpenTrickler Display Case v32:1+mini_12864_display_bottom",
+    "OpenTrickler Display Case v32:1+M3 Threaded Insert"
+   ],
+   "explode": [
+    {
+     "match": "OpenTrickler Display Case v32:1+M3 Threaded Insert",
+     "offset_mm": [
+      0,
+      -14.4,
+      -7.0
+     ]
+    }
+   ],
+   "highlight": [
+    "OpenTrickler Display Case v32:1+M3 Threaded Insert"
+   ],
+   "camera": {
+    "direction": [
+     -0.8,
+     -1.2,
+     0.5
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "Heatset Insert",
+     "at": [
+      330,
+      330
+     ]
+    },
+    {
+     "type": "note",
+     "title": "FROM THE BACK",
+     "lines": [
+      "Melt them into the back face,",
+      "flush with the surface."
+     ],
+     "at": [
+      1180,
+      1180
+     ]
+    }
+   ]
+  },
+  {
+   "name": "display_adapter_install_heatset_inserts",
+   "show": [
+    "Display Assembly:1+display_adapter",
+    "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert"
+   ],
+   "explode": [
+    {
+     "match": "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert v1:2",
+     "offset_mm": [
+      0,
+      0,
+      -16
+     ]
+    },
+    {
+     "match": "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert v1:3",
+     "offset_mm": [
+      0,
+      0,
+      -16
+     ]
+    },
+    {
+     "match": "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert v1:4",
+     "offset_mm": [
+      0,
+      14.4,
+      7.0
+     ]
+    },
+    {
+     "match": "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert v1:5",
+     "offset_mm": [
+      0,
+      14.4,
+      7.0
+     ]
+    }
+   ],
+   "highlight": [
+    "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert"
+   ],
+   "camera": {
+    "direction": [
+     -0.7,
+     1.0,
+     -0.45
+    ]
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "Heatset Insert",
+     "at": [
+      1500,
+      1150
+     ]
+    },
+    {
+     "type": "note",
+     "title": "TWO FACES",
+     "lines": [
+      "2x into the underside,",
+      "2x into the angled face."
+     ],
+     "at": [
+      100,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "name": "display_mount_adapter",
+   "show": [
+    "scale_shield_body_assembly:1",
+    "scale_shield_upper_assembly:1",
+    "OpenTrickler v2.0.1 assembly",
+    "fx_shield_mount_case v39:1+",
+    "display_adapter",
+    "^M3x8 SHCS v1:2",
+    "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "opper",
+    "side_mnt_top",
+    "M3x40 SHCS"
+   ],
+   "explode": [
+    {
+     "match": "display_adapter",
+     "offset_mm": [
+      0,
+      0,
+      25
+     ]
+    },
+    {
+     "match": "^M3x8 SHCS v1:2",
+     "offset_mm": [
+      0,
+      0,
+      -28
+     ]
+    },
+    {
+     "match": "M3x8 SHCS v1:1#2",
+     "offset_mm": [
+      0,
+      0,
+      -28
+     ]
+    },
+    {
+     "match": "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert",
+     "offset_mm": [
+      0,
+      0,
+      25
+     ]
+    }
+   ],
+   "highlight": [
+    "^M3x8 SHCS v1:2",
+    "M3x8 SHCS v1:1#2"
+   ],
+   "camera": {
+    "direction": [
+     -0.8,
+     1.2,
+     0.9
+    ],
+    "target_mm": [
+     25,
+     62,
+     22
+    ],
+    "extents": 21
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M3x8 SHCS",
+     "at": [
+      200,
+      150
+     ]
+    },
+    {
+     "type": "note",
+     "title": "FROM INSIDE THE SHIELD",
+     "lines": [
+      "The screws go up through the trickler",
+      "adapter plate into the display adapter."
+     ],
+     "at": [
+      80,
+      1190
+     ]
+    }
+   ]
+  },
+  {
+   "name": "display_mount_bottom",
+   "show": [
+    "scale_shield_body_assembly:1",
+    "scale_shield_upper_assembly:1",
+    "OpenTrickler v2.0.1 assembly",
+    "fx_shield_mount_case v39:1+",
+    "display_adapter",
+    "^M3x8 SHCS v1:2",
+    "OpenTrickler Display Case v32:1+mini_12864_display_bottom",
+    "OpenTrickler Display Case v32:1+M3 Threaded Insert",
+    "OpenTrickler Display Case v32:1+M3x6 BHCS",
+    "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "opper",
+    "side_mnt_top",
+    "M3x40 SHCS"
+   ],
+   "explode": [
+    {
+     "match": "OpenTrickler Display Case v32:1+M3x6 BHCS",
+     "offset_mm": [
+      0,
+      43.2,
+      20.9
+     ]
+    },
+    {
+     "match": "OpenTrickler Display Case v32:1+M3 Threaded Insert",
+     "offset_mm": [
+      0,
+      22.5,
+      10.9
+     ]
+    },
+    {
+     "match": "OpenTrickler Display Case v32:1+mini_12864_display_bottom",
+     "offset_mm": [
+      0,
+      22.5,
+      10.9
+     ]
+    }
+   ],
+   "highlight": [
+    "OpenTrickler Display Case v32:1+M3x6 BHCS"
+   ],
+   "camera": {
+    "direction": [
+     -0.8,
+     1.2,
+     0.9
+    ],
+    "target_mm": [
+     25,
+     62,
+     22
+    ],
+    "extents": 21
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M3x6 BHCS",
+     "at": [
+      200,
+      150
+     ]
+    },
+    {
+     "type": "note",
+     "title": "BEFORE THE DISPLAY",
+     "lines": [
+      "The screws go in from inside the",
+      "case, into the display adapter."
+     ],
+     "at": [
+      80,
+      1190
+     ]
+    }
+   ]
+  },
+  {
+   "name": "display_install_display",
+   "show": [
+    "scale_shield_body_assembly:1",
+    "scale_shield_upper_assembly:1",
+    "OpenTrickler v2.0.1 assembly",
+    "fx_shield_mount_case v39:1+",
+    "display_adapter",
+    "^M3x8 SHCS v1:2",
+    "OpenTrickler Display Case v32:1+",
+    "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "opper",
+    "side_mnt_top",
+    "M3x40 SHCS",
+    "btt_top",
+    "fly_top",
+    "Bigtreetech",
+    "M3x30 SHCS"
+   ],
+   "explode": [
+    {
+     "match": "OpenTrickler Display Case v32:1+fly-mini12684",
+     "offset_mm": [
+      0,
+      25.2,
+      12.2
+     ]
+    }
+   ],
+   "camera": {
+    "direction": [
+     -0.8,
+     1.2,
+     0.9
+    ],
+    "target_mm": [
+     25,
+     62,
+     22
+    ],
+    "extents": 21
+   },
+   "labels": [
+    {
+     "type": "note",
+     "title": "LEAVE THE TOP OFF",
+     "lines": [
+      "The ribbon cables are connected",
+      "before the top goes on."
+     ],
+     "at": [
+      80,
+      1190
+     ]
+    }
+   ]
+  },
+  {
+   "name": "display_install_top",
+   "show": [
+    "scale_shield_body_assembly:1",
+    "scale_shield_upper_assembly:1",
+    "OpenTrickler v2.0.1 assembly",
+    "fx_shield_mount_case v39:1+",
+    "display_adapter",
+    "^M3x8 SHCS v1:2",
+    "OpenTrickler Display Case v32:1+",
+    "Display Assembly:1+VORON2.4_Assembly_M3 Threaded Insert"
+   ],
+   "hide": [
+    "opentrickler_assembly_base",
+    "handle1",
+    "handle2",
+    "opper",
+    "side_mnt_top",
+    "M3x40 SHCS",
+    "btt_top",
+    "Bigtreetech"
+   ],
+   "explode": [
+    {
+     "match": "OpenTrickler Display Case v32:1+M3x30 SHCS",
+     "offset_mm": [
+      0,
+      55.8,
+      27.0
+     ]
+    },
+    {
+     "match": "OpenTrickler Display Case v32:1+mini_12864_display_fly_top",
+     "offset_mm": [
+      0,
+      23.4,
+      11.3
+     ]
+    }
+   ],
+   "highlight": [
+    "OpenTrickler Display Case v32:1+M3x30 SHCS"
+   ],
+   "camera": {
+    "direction": [
+     -0.8,
+     1.2,
+     0.9
+    ],
+    "target_mm": [
+     25,
+     62,
+     22
+    ],
+    "extents": 21
+   },
+   "labels": [
+    {
+     "type": "pill",
+     "text": "M3x30 SHCS",
+     "at": [
+      200,
+      150
+     ]
+    },
+    {
+     "type": "note",
+     "title": "AFTER THE WIRING",
+     "lines": [
+      "Fit the top only when both ribbon",
+      "cables are connected."
+     ],
+     "at": [
+      80,
+      1190
+     ]
+    }
+   ]
+  }
+ ]
+}
