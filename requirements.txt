@@ -7,3 +7,5 @@ trimesh>=5,<6
 rtree
 scipy
 numpy
+# Assembly-manual pictures: tools/manual_annotate.py draws the Voron-style labels on Fusion renders
+pillow

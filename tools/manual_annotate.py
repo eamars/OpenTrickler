@@ -1,0 +1,113 @@
+"""Annotate a Fusion manual render in the Voron assembly-manual style.
+
+    venv/Scripts/python.exe tools/manual_annotate.py <manual_views.json> <view name> <raw.png> <out.png>
+
+Labels come from the view's "labels" list, in pixels of the rendered image. A label that comes
+closer than MARGIN px to the drawing is an error: the script names it and the clear room around it.
+"""
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+BG = (247, 248, 250)        # page background (#F7F8FA)
+PILL = (119, 165, 215)      # hardware callout blue (#77A5D7)
+HL = (160, 190, 230)        # hardware fill, softened from Fusion's selection blue
+RED = (239, 65, 53)         # note heading (#EF4135)
+GREY = (156, 149, 158)      # note body (#9C959E)
+FONT = Path(__file__).parent / 'fonts' / 'Nunito[wght].ttf'
+PILL_SIZE = 34              # px at 1920 wide
+NOTE_SIZE = 30
+MARGIN = 40                 # px of clear paper between any label and the drawing
+
+
+def font(size):
+    f = ImageFont.truetype(str(FONT), size)
+    f.set_variation_by_name('Regular')
+    return f
+
+
+def recolour(img):
+    """White paper -> off-white, Fusion selection blue -> soft blue; black lines stay."""
+    px = img.load()
+    ink = Image.new('1', img.size)
+    ipx = ink.load()
+    w, h = img.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b = px[x, y]
+            if r + g + b < 690:
+                ipx[x, y] = 1
+            if b > r + 60 and b > 150:
+                k = min(1.0, (r + g + b) / 3 / 175)
+                px[x, y] = tuple(int(HL[i] * k) for i in range(3))
+            else:
+                px[x, y] = (r * BG[0] // 255, g * BG[1] // 255, b * BG[2] // 255)
+    return ink
+
+
+def pill_box(d, label):
+    f = font(PILL_SIZE)
+    tw = d.textlength(label['text'], font=f)
+    ph = int(PILL_SIZE * 1.75)
+    pw = int(tw + ph * 1.1)
+    cx, cy = label['at']
+    return (cx - pw // 2, cy - ph // 2, cx + pw // 2, cy + ph // 2), f
+
+
+def note_box(d, label):
+    f = font(NOTE_SIZE)
+    x, y = label['at']
+    step = int(NOTE_SIZE * 1.5)
+    rows = [label['title']] + label.get('lines', [])
+    w = max(d.textlength(t, font=f) for t in rows)
+    return (x, y, int(x + w), y + step * len(rows)), f
+
+
+def clear_room(ink, box):
+    """Smallest distance (px, capped at MARGIN) from the box to any ink."""
+    x0, y0, x1, y1 = box
+    for m in range(MARGIN + 1):
+        region = ink.crop((max(0, x0 - m), max(0, y0 - m), x1 + m, y1 + m))
+        if region.getbbox():
+            return m
+    return MARGIN + 1
+
+
+def main(views_path, name, raw, out):
+    spec = json.loads(Path(views_path).read_text(encoding='utf-8'))
+    view = next(v for v in spec['views'] if v['name'] == name)
+    img = Image.open(raw).convert('RGB')
+    ink = recolour(img)
+    if not ink.getbbox():
+        sys.exit(f'{raw} is blank: the render showed nothing (check "show" and the camera)')
+    d = ImageDraw.Draw(img)
+
+    problems = []
+    for label in view.get('labels', []):
+        box, f = (pill_box if label['type'] == 'pill' else note_box)(d, label)
+        room = clear_room(ink, box)
+        if room <= MARGIN:
+            text = label.get('text') or label.get('title')
+            problems.append(f'"{text}" at {label["at"]}: only {room}px from the drawing (need {MARGIN})')
+        if label['type'] == 'pill':
+            d.rounded_rectangle(box, radius=(box[3] - box[1]) // 2, fill=PILL)
+            cx, cy = label['at']
+            d.text((cx, cy), label['text'], font=f, fill='white', anchor='mm')
+        else:
+            x, y = label['at']
+            step = int(NOTE_SIZE * 1.5)
+            d.text((x, y), label['title'], font=f, fill=RED)
+            for i, line in enumerate(label.get('lines', [])):
+                d.text((x, y + step * (i + 1)), line, font=f, fill=GREY)
+
+    img.save(out)
+    print('saved', out)
+    if problems:
+        print('LABELS TOO CLOSE:\n  ' + '\n  '.join(problems))
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:5])

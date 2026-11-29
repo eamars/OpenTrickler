@@ -1,0 +1,22 @@
+{
+  "size": [1920, 1440],
+  "views": [
+    {
+      "name": "fx_shield_lower_assembly",
+      "show": ["scale_shield_lower_assembly:1"],
+      "explode": [
+        {"match": "scale_pan_cover:1", "offset_mm": [0, 0, -30]},
+        {"match": "scale_base_adapter_ring:1", "offset_mm": [0, 0, -70]},
+        {"match": "M3x12 SHCS", "offset_mm": [0, 0, -110]}
+      ],
+      "highlight": ["M3x12 SHCS"],
+      "camera": {"target_mm": [80, 36, -95], "direction": [0.9, -1.3, -0.75], "extents": 30},
+      "labels": [
+        {"type": "pill", "text": "M3x12 SHCS", "at": [400, 1170]},
+        {"type": "note", "title": "SCREW FROM BELOW",
+         "lines": ["Screws pass through the base ring and", "pan cover into the shield's inserts."],
+         "at": [1330, 1180]}
+      ]
+    }
+  ]
+}
