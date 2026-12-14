@@ -16,3 +16,5 @@ BUILD
 venv/
 __pycache__/
 !tools/*.py
+# Agent skills carry their own scripts
+!.agents/skills/*/scripts/*.py
